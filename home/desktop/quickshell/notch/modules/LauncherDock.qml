@@ -26,8 +26,7 @@ Item {
     readonly property int rowH: 54
     readonly property int maxRows: 7
     readonly property real listH: Math.min(results.length, maxRows) * rowH
-    property real listShown: listH
-    Behavior on listShown { Anim { duration: 250 } }
+    readonly property real listShown: listH
 
     readonly property real targetW: 620
     readonly property real targetH: 14 + 46 + 10 + (empty ? 44 : listShown) + 14 + t
@@ -35,7 +34,20 @@ Item {
     property real bodyW: open ? targetW : 240
     property real bodyH: open ? targetH : 0
     Behavior on bodyW { Anim {} }
-    Behavior on bodyH { Anim { curve: root.open ? Look.spring : Look.emphasized } }
+    Behavior on bodyH {
+        Anim {
+            duration: root.settled ? 140 : Look.dur.normal
+            curve: root.settled ? Look.standard : (root.open ? Look.spring : Look.emphasized)
+        }
+    }
+
+    // after the open/close animation, resizes while typing are quick and direct
+    property bool settled: false
+    Timer {
+        id: settleTimer
+        interval: 450
+        onTriggered: root.settled = true
+    }
 
     function iconFor(entry) {
         const i = entry.icon || "";
@@ -60,6 +72,8 @@ Item {
     }
 
     onOpenChanged: {
+        settled = false;
+        settleTimer.restart();
         if (open) {
             input.text = "";
             lv.currentIndex = 0;
@@ -298,12 +312,6 @@ Item {
                     }
                 }
 
-                add: Transition {
-                    Anim { property: "opacity"; from: 0; to: 1; duration: 150; curve: Look.standard }
-                }
-                displaced: Transition {
-                    Anim { property: "y" }
-                }
             }
         }
 
