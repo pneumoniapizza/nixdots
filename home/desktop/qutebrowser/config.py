@@ -271,28 +271,28 @@ c.hints.border = "none"
 c.scrolling.smooth = False
 c.colors.webpage.preferred_color_scheme = "dark"
 # force dark on sites with no dark theme of their own. Qt's darkmode only inverts
-# (it can't take custom colors); the rose-pine part is webpage.bg below, which is
+# (it can't take custom colors); the dracula part is webpage.bg below, which is
 # what shows before a page paints and behind transparent pages. toggle: `td`
 c.colors.webpage.darkmode.enabled = True
 c.colors.webpage.darkmode.algorithm = "lightness-cielab"
 c.colors.webpage.darkmode.policy.images = "smart"
 config.bind("td", "config-cycle colors.webpage.darkmode.enabled true false")
 
-# rose-pine
+# dracula
 P = {
-    "background": "#191724", "on_background": "#e0def4",
-    "surface": "#191724", "on_surface": "#e0def4", "on_surface_variant": "#908caa",
-    "surface_container_low": "#1c1a29", "surface_container": "#1f1d2e",
-    "surface_container_high": "#26233a",
-    "primary": "#c4a7e7", "on_primary": "#191724",
-    "primary_container": "#493f5b", "on_primary_container": "#c4a7e7",
-    "secondary": "#9ccfd8", "on_secondary": "#191724",
-    "secondary_container": "#3e4b56", "on_secondary_container": "#9ccfd8",
-    "tertiary": "#ebbcba", "on_tertiary": "#191724",
-    "tertiary_container": "#54454e", "on_tertiary_container": "#ebbcba",
-    "error": "#eb6f92", "on_error": "#191724",
-    "error_container": "#543043", "on_error_container": "#eb6f92",
-    "outline": "#6e6a86", "outline_variant": "#403d52",
+    "background": "#282a36", "on_background": "#f8f8f2",
+    "surface": "#282a36", "on_surface": "#f8f8f2", "on_surface_variant": "#b8bccf",
+    "surface_container_low": "#21222c", "surface_container": "#21222c",
+    "surface_container_high": "#343746",
+    "primary": "#bd93f9", "on_primary": "#282a36",
+    "primary_container": "#52476d", "on_primary_container": "#bd93f9",
+    "secondary": "#8be9fd", "on_secondary": "#282a36",
+    "secondary_container": "#445f6e", "on_secondary_container": "#8be9fd",
+    "tertiary": "#ff79c6", "on_tertiary": "#282a36",
+    "tertiary_container": "#64405e", "on_tertiary_container": "#ff79c6",
+    "error": "#ff5555", "on_error": "#282a36",
+    "error_container": "#64363f", "on_error_container": "#ff5555",
+    "outline": "#6272a4", "outline_variant": "#44475a",
 }
 c.colors.webpage.bg = P["background"]
 

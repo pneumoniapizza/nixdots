@@ -3,7 +3,7 @@
 add_newline = false
 command_timeout = 500
 scan_timeout = 20
-palette = 'rose-pine'
+palette = 'dracula'
 
 format = """
 $username$hostname[ in ](fg:subtext)$directory$git_branch$git_status\
@@ -14,13 +14,13 @@ $line_break$character"""
 # fish draws this natively on the right
 right_format = '$time'
 
-[palettes.rose-pine]
-red     = '#eb6f92'
-green   = '#9ccfd8'
-yellow  = '#f6c177'
-blue    = '#c4a7e7'
-mauve   = '#ebbcba'
-subtext = '#908caa'
+[palettes.dracula]
+red     = '#ff5555'
+green   = '#50fa7b'
+yellow  = '#f1fa8c'
+blue    = '#bd93f9'
+mauve   = '#ff79c6'
+subtext = '#b8bccf'
 
 # ── identity + location ───────────────────────────────────────
 [username]

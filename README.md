@@ -15,7 +15,7 @@ My NixOS + Home Manager config, as a flake.
 | Launcher | fuzzel (app launcher, clipboard, power menu, wallpaper picker) |
 | Notifications | dunst |
 | OSD / lock | swayosd, swaylock + swayidle |
-| Colors | Rose Pine everywhere, set statically in each app's own config (GTK theme included) |
+| Colors | Dracula everywhere, set statically in each app's own config (GTK theme included) |
 | Terminal | foot (server + `footclient`), kitty as backup |
 | Shell/CLI | fish, starship, atuin, fzf, zoxide, yazi, tmux |
 | Editor | Neovim (`vim.pack`, config symlinked live from this repo) |

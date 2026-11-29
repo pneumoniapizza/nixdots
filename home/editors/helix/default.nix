@@ -20,9 +20,8 @@
 
   programs.helix = {
     enable = true;
-    themes.rose-pine = builtins.fromTOML (builtins.readFile ./rose-pine.toml);
     settings = {
-      theme = "rose-pine";
+      theme = "dracula";
       editor = {
         true-color = true;
         color-modes = true;

@@ -170,6 +170,6 @@ Snacks.toggle({
   get = function() return vim.g.transparent == true end,
   set = function(on)
     vim.g.transparent = on
-    vim.cmd.colorscheme("rose-pine")
+    vim.cmd.colorscheme("dracula")
   end,
 }):map("<leader>ot")

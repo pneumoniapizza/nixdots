@@ -1,11 +1,9 @@
-{config, pkgs, ...}: let
-  rose-pine-gtk = import ./rose-pine-gtk.nix {inherit pkgs;};
-in {
+{config, pkgs, ...}: {
   gtk = {
     enable = true;
     theme = {
-      name = "rose-pine";
-      package = rose-pine-gtk;
+      name = "Dracula";
+      package = pkgs.dracula-theme;
     };
     iconTheme = {
       name = "Papirus-Dark";
@@ -25,11 +23,16 @@ in {
 
   dconf.settings."org/gnome/desktop/interface" = {
     color-scheme = "prefer-dark";
-    gtk-theme = "rose-pine";
+    gtk-theme = "Dracula";
   };
 
+  # Qt apps follow via Kvantum (Dracula kvantum theme ships with dracula-theme)
   qt = {
     enable = true;
-    platformTheme.name = "gtk3";
+    platformTheme.name = "kvantum";
+    style.name = "kvantum";
   };
+  home.packages = [pkgs.libsForQt5.qtstyleplugin-kvantum pkgs.kdePackages.qtstyleplugin-kvantum];
+  xdg.configFile."Kvantum/kvantum.kvconfig".text = "[General]\ntheme=Dracula\n";
+  xdg.configFile."Kvantum/Dracula".source = "${pkgs.dracula-theme}/share/Kvantum/Dracula";
 }

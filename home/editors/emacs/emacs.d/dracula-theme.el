@@ -1,21 +1,21 @@
-;;; rose-pine-theme.el --- Rose Pine theme for Doom Emacs -*- lexical-binding: t; -*-
-(deftheme rose-pine "Rose Pine.")
+;;; dracula-theme.el --- Dracula theme for Doom Emacs -*- lexical-binding: t; -*-
+(deftheme dracula "Dracula.")
 
-(let ((bg "#191724")
-      (fg "#e0def4")
-      (surface-container "#1f1d2e")
-      (primary "#c4a7e7")
-      (primary-container "#493f5b")
-      (on-primary-container "#c4a7e7")
-      (secondary "#9ccfd8")
-      (secondary-container "#3e4b56")
-      (on-secondary-container "#9ccfd8")
-      (tertiary "#ebbcba")
-      (tertiary-container "#54454e")
-      (error-color "#eb6f92")
-      (outline "#6e6a86"))
+(let ((bg "#282a36")
+      (fg "#f8f8f2")
+      (surface-container "#21222c")
+      (primary "#bd93f9")
+      (primary-container "#52476d")
+      (on-primary-container "#bd93f9")
+      (secondary "#8be9fd")
+      (secondary-container "#445f6e")
+      (on-secondary-container "#8be9fd")
+      (tertiary "#ff79c6")
+      (tertiary-container "#64405e")
+      (error-color "#ff5555")
+      (outline "#6272a4"))
   (custom-theme-set-faces
-   'rose-pine
+   'dracula
    ;; --- core UI ---
    `(default ((t (:background ,bg :foreground ,fg))))
    `(region ((t (:background ,secondary-container :foreground ,on-secondary-container))))
@@ -88,4 +88,4 @@
    ;; --- eglot semantic token faces (if you switch clients later) ---
    `(eglot-highlight-symbol-face ((t (:background ,secondary-container))))))
 
-(provide-theme 'rose-pine)
+(provide-theme 'dracula)

@@ -5,7 +5,7 @@
     yt-dlp
   ];
 
-  # rose-pine colors live in config.py
+  # dracula colors live in config.py
   xdg.configFile."qutebrowser/config.py".source = ./config.py;
 
   # instance lists per frontend; first entry is the default.
