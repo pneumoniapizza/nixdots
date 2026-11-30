@@ -16,30 +16,30 @@
       };
 
       colors-dark = {
-        background = "282a36";
-        foreground = "f8f8f2";
-        selection-foreground = "f8f8f2";
-        selection-background = "44475a";
-        cursor = "282a36 f8f8f2";
-        urls = "bd93f9";
+        background = "1d2021";
+        foreground = "ebdbb2";
+        selection-foreground = "ebdbb2";
+        selection-background = "504945";
+        cursor = "1d2021 ebdbb2";
+        urls = "fabd2f";
 
-        regular0 = "343746"; # black
-        regular1 = "ff5555"; # red
-        regular2 = "74c7ec"; # green
-        regular3 = "f1fa8c"; # yellow
-        regular4 = "8be9fd"; # blue
-        regular5 = "bd93f9"; # magenta
-        regular6 = "ff79c6"; # cyan
-        regular7 = "f8f8f2"; # white
+        regular0 = "282828"; # black
+        regular1 = "cc241d"; # red
+        regular2 = "98971a"; # green
+        regular3 = "d79921"; # yellow
+        regular4 = "458588"; # blue
+        regular5 = "b16286"; # magenta
+        regular6 = "689d6a"; # cyan
+        regular7 = "a89984"; # white
 
-        bright0 = "6272a4";
-        bright1 = "ff5555";
-        bright2 = "74c7ec";
-        bright3 = "f1fa8c";
-        bright4 = "8be9fd";
-        bright5 = "bd93f9";
-        bright6 = "ff79c6";
-        bright7 = "f8f8f2";
+        bright0 = "928374";
+        bright1 = "fb4934";
+        bright2 = "b8bb26";
+        bright3 = "fabd2f";
+        bright4 = "83a598";
+        bright5 = "d3869b";
+        bright6 = "8ec07c";
+        bright7 = "ebdbb2";
       };
 
       scrollback.lines = 10000;

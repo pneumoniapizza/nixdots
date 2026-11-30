@@ -11,6 +11,7 @@
     ./git
     ./terminal
     ./gaming
+    ./downloads
 
     ./packages.nix
     ./session.nix

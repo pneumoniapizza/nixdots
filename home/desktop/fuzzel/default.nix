@@ -87,13 +87,13 @@ in {
         layer = "overlay";
       };
       colors = {
-        background = "282a36ff";
-        text = "f8f8f2ff";
-        match = "bd93f9ff";
-        selection = "52476dff";
-        selection-text = "bd93f9ff";
-        selection-match = "bd93f9ff";
-        border = "bd93f9ff";
+        background = "1d2021ff";
+        text = "ebdbb2ff";
+        match = "fabd2fff";
+        selection = "5b4c25ff";
+        selection-text = "fabd2fff";
+        selection-match = "fabd2fff";
+        border = "fabd2fff";
       };
       border = {
         width = 2;

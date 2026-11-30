@@ -3,7 +3,7 @@
 add_newline = false
 command_timeout = 500
 scan_timeout = 20
-palette = 'dracula'
+palette = 'gruvbox'
 
 format = """
 $username$hostname[ in ](fg:subtext)$directory$git_branch$git_status\
@@ -14,13 +14,13 @@ $line_break$character"""
 # fish draws this natively on the right
 right_format = '$time'
 
-[palettes.dracula]
-red     = '#ff5555'
-green   = '#50fa7b'
-yellow  = '#f1fa8c'
-blue    = '#bd93f9'
-mauve   = '#ff79c6'
-subtext = '#b8bccf'
+[palettes.gruvbox]
+red     = '#fb4934'
+green   = '#b8bb26'
+yellow  = '#fabd2f'
+blue    = '#83a598'
+mauve   = '#d3869b'
+subtext = '#bdae93'
 
 # ── identity + location ───────────────────────────────────────
 [username]

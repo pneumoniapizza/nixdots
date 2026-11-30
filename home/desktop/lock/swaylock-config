@@ -1,26 +1,26 @@
-color=282a36
+color=1d2021
 font=JetBrainsMono Nerd Font
 indicator-radius=80
 indicator-thickness=8
 show-failed-attempts
 ignore-empty-password
 
-inside-color=282a36ee
-inside-clear-color=282a36ee
-inside-caps-lock-color=282a36ee
-inside-ver-color=282a36ee
-inside-wrong-color=282a36ee
+inside-color=1d2021ee
+inside-clear-color=1d2021ee
+inside-caps-lock-color=1d2021ee
+inside-ver-color=1d2021ee
+inside-wrong-color=1d2021ee
 
-ring-color=44475a
-ring-clear-color=8be9fd
-ring-caps-lock-color=ff79c6
-ring-ver-color=bd93f9
-ring-wrong-color=ff5555
+ring-color=504945
+ring-clear-color=8ec07c
+ring-caps-lock-color=d3869b
+ring-ver-color=fabd2f
+ring-wrong-color=fb4934
 
-key-hl-color=bd93f9
-bs-hl-color=ff5555
-caps-lock-key-hl-color=ff79c6
-caps-lock-bs-hl-color=ff5555
+key-hl-color=fabd2f
+bs-hl-color=fb4934
+caps-lock-key-hl-color=d3869b
+caps-lock-bs-hl-color=fb4934
 
 line-color=00000000
 line-clear-color=00000000
@@ -29,8 +29,8 @@ line-ver-color=00000000
 line-wrong-color=00000000
 separator-color=00000000
 
-text-color=f8f8f2
-text-clear-color=f8f8f2
-text-caps-lock-color=f8f8f2
-text-ver-color=f8f8f2
-text-wrong-color=ff5555
+text-color=ebdbb2
+text-clear-color=ebdbb2
+text-caps-lock-color=ebdbb2
+text-ver-color=ebdbb2
+text-wrong-color=fb4934

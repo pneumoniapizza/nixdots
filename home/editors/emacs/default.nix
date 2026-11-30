@@ -11,6 +11,6 @@
   home.file = {
     ".emacs.d/init.el".source = ./emacs.d/init.el;
     ".emacs.d/early-init.el".source = ./emacs.d/early-init.el;
-    ".emacs.d/dracula-theme.el".source = ./emacs.d/dracula-theme.el;
+    ".emacs.d/gruvbox-theme.el".source = ./emacs.d/gruvbox-theme.el;
   };
 }

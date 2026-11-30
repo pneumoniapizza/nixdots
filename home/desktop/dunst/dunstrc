@@ -23,9 +23,9 @@ frame_width = 2
 corner_radius = 12
 progress_bar_corner_radius = 12
 icon_corner_radius = 8
-frame_color = "#44475a"
+frame_color = "#504945"
 separator_color = frame
-highlight = "#bd93f9"
+highlight = "#fabd2f"
 
 # --- text & icons ---
 font = JetBrainsMono Nerd Font 10
@@ -43,17 +43,17 @@ icon_theme = "Papirus-Dark"
 enable_recursive_icon_lookup = true
 
 [urgency_low]
-background = "#282a36"
-foreground = "#f8f8f2"
+background = "#1d2021"
+foreground = "#ebdbb2"
 timeout = 3
 
 [urgency_normal]
-background = "#282a36"
-foreground = "#f8f8f2"
+background = "#1d2021"
+foreground = "#ebdbb2"
 timeout = 5
 
 [urgency_critical]
-background = "#64363f"
-foreground = "#ff5555"
-frame_color = "#ff5555"
+background = "#5b2b26"
+foreground = "#fb4934"
+frame_color = "#fb4934"
 timeout = 0

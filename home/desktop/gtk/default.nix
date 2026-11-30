@@ -2,8 +2,8 @@
   gtk = {
     enable = true;
     theme = {
-      name = "Dracula";
-      package = pkgs.dracula-theme;
+      name = "Gruvbox-Dark";
+      package = pkgs.gruvbox-gtk-theme;
     };
     iconTheme = {
       name = "Papirus-Dark";
@@ -23,16 +23,16 @@
 
   dconf.settings."org/gnome/desktop/interface" = {
     color-scheme = "prefer-dark";
-    gtk-theme = "Dracula";
+    gtk-theme = "Gruvbox-Dark";
   };
 
-  # Qt apps follow via Kvantum (Dracula kvantum theme ships with dracula-theme)
+  # Qt apps follow via Kvantum (gruvbox-kvantum ships the Gruvbox-Dark-* Kvantum themes)
   qt = {
     enable = true;
     platformTheme.name = "kvantum";
     style.name = "kvantum";
   };
   home.packages = [pkgs.libsForQt5.qtstyleplugin-kvantum pkgs.kdePackages.qtstyleplugin-kvantum];
-  xdg.configFile."Kvantum/kvantum.kvconfig".text = "[General]\ntheme=Dracula\n";
-  xdg.configFile."Kvantum/Dracula".source = "${pkgs.dracula-theme}/share/Kvantum/Dracula";
+  xdg.configFile."Kvantum/kvantum.kvconfig".text = "[General]\ntheme=Gruvbox-Dark-Brown\n";
+  xdg.configFile."Kvantum/Gruvbox-Dark-Brown".source = "${pkgs.gruvbox-kvantum}/share/Kvantum/Gruvbox-Dark-Brown";
 }

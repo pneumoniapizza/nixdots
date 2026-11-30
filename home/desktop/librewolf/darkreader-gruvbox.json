@@ -11,12 +11,12 @@
     "textStroke": 0,
     "engine": "dynamicTheme",
     "stylesheet": "",
-    "darkSchemeBackgroundColor": "#282a36",
-    "darkSchemeTextColor": "#f8f8f2",
-    "lightSchemeBackgroundColor": "#282a36",
-    "lightSchemeTextColor": "#f8f8f2",
-    "scrollbarColor": "#6272a4",
-    "selectionColor": "#52476d",
+    "darkSchemeBackgroundColor": "#1d2021",
+    "darkSchemeTextColor": "#ebdbb2",
+    "lightSchemeBackgroundColor": "#1d2021",
+    "lightSchemeTextColor": "#ebdbb2",
+    "scrollbarColor": "#928374",
+    "selectionColor": "#5b4c25",
     "styleSystemControls": true
   }
 }

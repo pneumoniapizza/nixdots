@@ -33,17 +33,17 @@
       set -g popup-border-lines single
       set -g menu-border-lines single
 
-      # dracula palette used by the statusline below
-      set -g @c_primary "#bd93f9"
-      set -g @c_on_primary "#282a36"
-      set -g @c_secondary "#8be9fd"
-      set -g @c_on_secondary "#282a36"
-      set -g @c_tertiary "#ff79c6"
-      set -g @c_on_tertiary "#282a36"
-      set -g @c_bar "#21222c"
-      set -g @c_seg "#343746"
-      set -g @c_dim "#b8bccf"
-      set -g @c_outline "#6272a4"
+      # gruvbox palette used by the statusline below
+      set -g @c_primary "#fabd2f"
+      set -g @c_on_primary "#1d2021"
+      set -g @c_secondary "#8ec07c"
+      set -g @c_on_secondary "#1d2021"
+      set -g @c_tertiary "#d3869b"
+      set -g @c_on_tertiary "#1d2021"
+      set -g @c_bar "#282828"
+      set -g @c_seg "#3c3836"
+      set -g @c_dim "#bdae93"
+      set -g @c_outline "#928374"
 
       # nvim-style statusline:  [mode]>[ dir ]> windows ........ host <[ command ]<[ time ]
       # mode colors follow nvim: Normal = primary, Insert = tertiary (prefix held), Visual = secondary (copy mode)
@@ -86,24 +86,24 @@
       bind -T copy-mode-vi C-l select-pane -R
       bind C-l send-keys C-l        # prefix+Ctrl+l = clear screen
 
-      # dracula
-      set -g status-style "bg=#21222c,fg=#b8bccf"
-      set -g window-status-style "fg=#b8bccf,bg=#21222c"
-      set -g window-status-activity-style "fg=#ff79c6,bg=#21222c"
-      set -g window-status-bell-style "fg=#ff5555,bg=#21222c,bold"
-      set -g pane-border-style "fg=#44475a"
-      set -g pane-active-border-style "fg=#bd93f9"
-      set -g display-panes-colour "#8be9fd"
-      set -g display-panes-active-colour "#bd93f9"
-      set -g message-style "bg=#343746,fg=#f8f8f2"
-      set -g message-command-style "bg=#343746,fg=#bd93f9"
-      set -g mode-style "bg=#52476d,fg=#bd93f9"
-      set -g clock-mode-colour "#bd93f9"
-      set -g menu-style "bg=#343746,fg=#f8f8f2"
-      set -g menu-selected-style "bg=#bd93f9,fg=#282a36"
-      set -g menu-border-style "fg=#44475a"
-      set -g popup-style "bg=#21222c"
-      set -g popup-border-style "fg=#44475a"
+      # gruvbox dark hard
+      set -g status-style "bg=#282828,fg=#bdae93"
+      set -g window-status-style "fg=#bdae93,bg=#282828"
+      set -g window-status-activity-style "fg=#d3869b,bg=#282828"
+      set -g window-status-bell-style "fg=#fb4934,bg=#282828,bold"
+      set -g pane-border-style "fg=#504945"
+      set -g pane-active-border-style "fg=#fabd2f"
+      set -g display-panes-colour "#8ec07c"
+      set -g display-panes-active-colour "#fabd2f"
+      set -g message-style "bg=#3c3836,fg=#ebdbb2"
+      set -g message-command-style "bg=#3c3836,fg=#fabd2f"
+      set -g mode-style "bg=#5b4c25,fg=#fabd2f"
+      set -g clock-mode-colour "#fabd2f"
+      set -g menu-style "bg=#3c3836,fg=#ebdbb2"
+      set -g menu-selected-style "bg=#fabd2f,fg=#1d2021"
+      set -g menu-border-style "fg=#504945"
+      set -g popup-style "bg=#282828"
+      set -g popup-border-style "fg=#504945"
     '';
   };
 }

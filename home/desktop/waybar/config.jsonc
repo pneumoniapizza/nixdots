@@ -163,11 +163,11 @@
 				"weeks-pos": "right",
 				"on-scroll": 1,
 				"format": {
-					"months": "<span color='#bd93f9'><b>{}</b></span>",
-					"days": "<span color='#f8f8f2'>{}</span>",
-					"weeks": "<span color='#8be9fd'><b>W{}</b></span>",
-					"weekdays": "<span color='#ff79c6'><b>{}</b></span>",
-					"today": "<span color='#ff5555'><b><u>{}</u></b></span>"
+					"months": "<span color='#fabd2f'><b>{}</b></span>",
+					"days": "<span color='#ebdbb2'>{}</span>",
+					"weeks": "<span color='#8ec07c'><b>W{}</b></span>",
+					"weekdays": "<span color='#d3869b'><b>{}</b></span>",
+					"today": "<span color='#fb4934'><b><u>{}</u></b></span>"
 				}
 			},
 			"actions": {

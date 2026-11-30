@@ -1,13 +1,13 @@
 layout {
     focus-ring {
-        active-color "#bd93f9"
-        inactive-color "#6272a4"
+        active-color "#fabd2f"
+        inactive-color "#665c54"
     }
 
     border {
-        active-color "#8be9fd"
-        inactive-color "#44475a"
-        urgent-color "#ff5555"
+        active-color "#8ec07c"
+        inactive-color "#504945"
+        urgent-color "#fb4934"
     }
 
     shadow {

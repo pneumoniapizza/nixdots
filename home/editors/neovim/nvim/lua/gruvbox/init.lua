@@ -1,39 +1,48 @@
--- Dracula for neovim: one static palette, every highlight group is built from it.
+-- Gruvbox dark hard for neovim: one static palette, every highlight group is built from it.
 local M = {}
 
--- dracula, expressed as material-style roles
+-- gruvbox dark hard, expressed as material-style roles
 local palette = {
-  primary = "#bd93f9",
-  on_primary = "#282a36",
-  primary_container = "#52476d",
-  on_primary_container = "#bd93f9",
-  secondary = "#8be9fd",
-  on_secondary = "#282a36",
-  secondary_container = "#445f6e",
-  on_secondary_container = "#8be9fd",
-  tertiary = "#ff79c6",
-  on_tertiary = "#282a36",
-  tertiary_container = "#64405e",
-  on_tertiary_container = "#ff79c6",
-  error = "#ff5555",
-  on_error = "#282a36",
-  error_container = "#64363f",
-  on_error_container = "#ff5555",
-  background = "#282a36",
-  on_background = "#f8f8f2",
-  surface = "#282a36",
-  on_surface = "#f8f8f2",
-  surface_variant = "#343746",
-  on_surface_variant = "#b8bccf",
-  outline = "#6272a4",
-  outline_variant = "#44475a",
-  surface_dim = "#191a21",
-  surface_bright = "#44475a",
-  surface_container_lowest = "#191a21",
-  surface_container_low = "#21222c",
-  surface_container = "#21222c",
-  surface_container_high = "#343746",
-  surface_container_highest = "#44475a",
+  primary = "#fabd2f",
+  on_primary = "#1d2021",
+  primary_container = "#5b4c25",
+  on_primary_container = "#fabd2f",
+  secondary = "#8ec07c",
+  on_secondary = "#1d2021",
+  secondary_container = "#3d4d3a",
+  on_secondary_container = "#8ec07c",
+  tertiary = "#d3869b",
+  on_tertiary = "#1d2021",
+  tertiary_container = "#503d43",
+  on_tertiary_container = "#d3869b",
+  error = "#fb4934",
+  on_error = "#1d2021",
+  error_container = "#5b2b26",
+  on_error_container = "#fb4934",
+  background = "#1d2021",
+  on_background = "#ebdbb2",
+  surface = "#1d2021",
+  on_surface = "#ebdbb2",
+  surface_variant = "#3c3836",
+  on_surface_variant = "#bdae93",
+  outline = "#928374",
+  outline_variant = "#504945",
+  surface_dim = "#141617",
+  surface_bright = "#504945",
+  surface_container_lowest = "#141617",
+  surface_container_low = "#282828",
+  surface_container = "#282828",
+  surface_container_high = "#3c3836",
+  surface_container_highest = "#504945",
+
+  -- raw gruvbox hues, used where the three material accents aren't enough
+  red = "#fb4934",
+  orange = "#fe8019",
+  yellow = "#fabd2f",
+  green = "#b8bb26",
+  aqua = "#8ec07c",
+  blue = "#83a598",
+  purple = "#d3869b",
 }
 
 local function rgb(hex)
@@ -66,20 +75,20 @@ function M.apply()
   local bg = vim.g.transparent and "NONE" or c.surface
   local float = c.surface_container_low
   local sel = mix(c.surface, c.primary, 0.22)
-  local warn = mix(c.error, c.tertiary, 0.55)
+  local warn = c.orange
 
-  -- syntax roles (Material only gives 3 hues, so we blend a few more)
+  -- syntax roles, following gruvbox's own assignments
   local p = {
-    kw = c.primary,
-    fn = c.tertiary,
-    ty = mix(c.primary, c.tertiary, 0.5),
-    str = c.secondary,
-    num = mix(c.tertiary, c.error, 0.4),
-    const = mix(c.tertiary, c.error, 0.4),
-    builtin = mix(c.primary, c.error, 0.35),
-    param = mix(fg, c.primary, 0.35),
-    prop = mix(fg, c.secondary, 0.45),
-    special = mix(c.primary, c.secondary, 0.5),
+    kw = c.red,
+    fn = c.green,
+    ty = c.yellow,
+    str = c.green,
+    num = c.purple,
+    const = c.purple,
+    builtin = c.orange,
+    param = c.blue,
+    prop = c.blue,
+    special = c.orange,
     op = c.on_surface_variant,
     delim = mix(c.on_surface_variant, c.outline, 0.4),
   }
@@ -143,11 +152,11 @@ function M.apply()
     TabLineFill = { bg = c.surface_container_low },
 
     -- diff
-    DiffAdd = { bg = mix(c.surface, c.tertiary, 0.18) },
+    DiffAdd = { bg = mix(c.surface, c.green, 0.18) },
     DiffChange = { bg = mix(c.surface, c.primary, 0.12) },
     DiffDelete = { fg = c.error, bg = mix(c.surface, c.error, 0.18) },
     DiffText = { bg = mix(c.surface, c.primary, 0.3) },
-    Added = { fg = c.tertiary },
+    Added = { fg = c.green },
     Changed = { fg = c.primary },
     Removed = { fg = c.error },
 
@@ -180,7 +189,7 @@ function M.apply()
     ["@constant.builtin"] = { fg = p.builtin },
     ["@function.builtin"] = { fg = p.builtin },
     ["@constructor"] = { fg = p.ty },
-    ["@module"] = { fg = mix(fg, c.primary, 0.3) },
+    ["@module"] = { fg = mix(fg, c.aqua, 0.4) },
     ["@keyword.return"] = { fg = p.kw, italic = true },
     ["@punctuation.bracket"] = { fg = p.delim },
     ["@punctuation.delimiter"] = { fg = p.delim },
@@ -190,9 +199,9 @@ function M.apply()
     ["@markup.heading"] = { fg = c.primary, bold = true },
     ["@markup.strong"] = { bold = true },
     ["@markup.italic"] = { italic = true },
-    ["@markup.link"] = { fg = c.tertiary },
-    ["@markup.link.url"] = { fg = c.tertiary, underline = true },
-    ["@markup.raw"] = { fg = c.secondary },
+    ["@markup.link"] = { fg = c.blue },
+    ["@markup.link.url"] = { fg = c.blue, underline = true },
+    ["@markup.raw"] = { fg = c.aqua },
     ["@comment.todo"] = { fg = c.on_tertiary, bg = c.tertiary, bold = true },
     ["@comment.note"] = { fg = c.on_primary, bg = c.primary, bold = true },
     ["@comment.warning"] = { fg = c.on_error, bg = warn, bold = true },
@@ -207,7 +216,7 @@ function M.apply()
     LspSignatureActiveParameter = { fg = c.primary, bold = true, underline = true },
 
     -- gitsigns
-    GitSignsAdd = { fg = c.tertiary },
+    GitSignsAdd = { fg = c.green },
     GitSignsChange = { fg = c.primary },
     GitSignsDelete = { fg = c.error },
 
@@ -239,7 +248,7 @@ function M.apply()
     StlBranch = { fg = c.tertiary, bg = c.surface_container },
     StlError = { fg = c.error, bg = c.surface_container },
     StlWarn = { fg = warn, bg = c.surface_container },
-    StlInfo = { fg = c.primary, bg = c.surface_container },
+    StlInfo = { fg = c.blue, bg = c.surface_container },
     StlHint = { fg = c.secondary, bg = c.surface_container },
     StlModeNormal = { fg = c.on_primary, bg = c.primary, bold = true },
     StlModeInsert = { fg = c.on_tertiary, bg = c.tertiary, bold = true },
@@ -249,7 +258,7 @@ function M.apply()
     StlModeTerminal = { fg = c.on_secondary_container, bg = c.secondary_container, bold = true },
   }
 
-  for name, col in pairs({ Error = c.error, Warn = warn, Info = c.primary, Hint = c.secondary, Ok = c.tertiary }) do
+  for name, col in pairs({ Error = c.error, Warn = warn, Info = c.blue, Hint = c.secondary, Ok = c.green }) do
     hl["Diagnostic" .. name] = { fg = col }
     hl["DiagnosticVirtualText" .. name] = { fg = col, bg = mix(c.surface, col, 0.1) }
     hl["DiagnosticUnderline" .. name] = { underline = true, sp = col }
@@ -261,19 +270,19 @@ function M.apply()
 
   -- :terminal / snacks terminal use the same palette
   local ansi = {
-    c.surface_container_high, c.error, c.tertiary, warn,
-    c.primary, mix(c.primary, c.tertiary, 0.5), c.secondary, c.on_surface_variant,
+    c.surface_container_high, c.red, c.green, c.yellow,
+    c.blue, c.purple, c.aqua, c.on_surface_variant,
   }
   for i, col in ipairs(ansi) do
     vim.g["terminal_color_" .. (i - 1)] = col
     vim.g["terminal_color_" .. (i + 7)] = mix(col, c.on_surface, 0.25)
   end
 
-  vim.g.colors_name = "dracula"
+  vim.g.colors_name = "gruvbox"
 end
 
 function M.setup()
-  vim.cmd.colorscheme("dracula")
+  vim.cmd.colorscheme("gruvbox")
 end
 
 return M

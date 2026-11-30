@@ -21,7 +21,7 @@
   programs.helix = {
     enable = true;
     settings = {
-      theme = "dracula";
+      theme = "gruvbox_dark_hard";
       editor = {
         true-color = true;
         color-modes = true;
