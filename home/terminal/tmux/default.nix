@@ -11,6 +11,36 @@
     historyLimit = 50000;
     secureSocket = false; # fixed /tmp socket
 
+    plugins = with pkgs.tmuxPlugins; [
+      {
+        plugin = resurrect;
+        extraConfig = ''
+          set -g @resurrect-capture-pane-contents 'on'
+          set -g @resurrect-processes 'nvim'
+        '';
+      }
+      extrakto # prefix+Tab
+      tmux-thumbs # prefix+Space
+      tmux-fzf # prefix+F
+      {
+        plugin = tmux-floax; # prefix+p
+        extraConfig = ''
+          set -g @floax-bind 'p'
+          set -g @floax-border-color '#fabd2f'
+          set -g @floax-width '80%'
+          set -g @floax-height '80%'
+        '';
+      }
+      {
+        # keep last: it hooks into status-right to autosave
+        plugin = continuum;
+        extraConfig = ''
+          set -g @continuum-restore 'off'
+          set -g @continuum-save-interval '15'
+        '';
+      }
+    ];
+
     extraConfig = ''
       # terminal
       set -as terminal-features ",foot*:RGB,xterm-kitty:RGB"
@@ -58,7 +88,7 @@
 
       # windows sit flat on the bar, the current one is bold in the mode color
       set -g window-status-format " #I #W#{?window_zoomed_flag, #[fg=#{@c_outline}]zoom,} "
-      set -g window-status-current-format "#[fg=#{E:@m_bg},bold] #I #W#{?window_zoomed_flag, #[fg=#{@c_outline}]zoom,} "
+      set -g window-status-current-format "#[fg=#{E:@m_bg},bold,nounderscore] #I #W#{?window_zoomed_flag, #[fg=#{@c_outline}]zoom,} "
 
       # keys
       bind '|' split-window -h -c "#{pane_current_path}"
@@ -91,6 +121,7 @@
       # gruvbox dark hard
       set -g status-style "bg=#282828,fg=#bdae93"
       set -g window-status-style "fg=#bdae93,bg=#282828"
+      set -g window-status-current-style "bg=#282828,none"
       set -g window-status-activity-style "fg=#d3869b,bg=#282828"
       set -g window-status-bell-style "fg=#fb4934,bg=#282828,bold"
       set -g pane-border-style "fg=#504945"
