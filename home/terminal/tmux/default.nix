@@ -77,13 +77,13 @@
       set -g @c_outline "#928374"
 
       # same flat, icon-free layout as the nvim statusline (core/statusline.lua):
-      #   [ MODE ][ dir ] windows ........ host :: command [ time ][ date ]
+      #   [ MODE ] windows ........ host :: command [ time ][ date ]
       # mode block colors follow nvim: Normal = primary, Insert = tertiary (prefix held), Visual = secondary (copy mode)
       set -g @m_bg "#{?client_prefix,#{@c_tertiary},#{?pane_in_mode,#{@c_secondary},#{@c_primary}}}"
       set -g @m_fg "#{?client_prefix,#{@c_on_tertiary},#{?pane_in_mode,#{@c_on_secondary},#{@c_on_primary}}}"
       set -g @m_label "#{?client_prefix, PREFIX ,#{?pane_in_mode, COPY , #S }}"
 
-      set -g status-left "#[bg=#{E:@m_bg},fg=#{E:@m_fg},bold]#{E:@m_label}#[bg=#{@c_seg},fg=#{@c_fg},nobold] #{b:pane_current_path} #[bg=#{@c_bar},fg=#{@c_dim}] "
+      set -g status-left "#[bg=#{E:@m_bg},fg=#{E:@m_fg},bold]#{E:@m_label}#[bg=#{@c_bar},fg=#{@c_dim},nobold] "
       set -g status-right "#[bg=#{@c_bar},fg=#{@c_dim}]#h :: #{pane_current_command} #[bg=#{@c_seg},fg=#{@c_fg}] %H:%M #[bg=#{E:@m_bg},fg=#{E:@m_fg},bold] %d %b "
 
       # windows sit flat on the bar, the current one is bold in the mode color
