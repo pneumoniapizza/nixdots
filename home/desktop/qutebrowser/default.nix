@@ -5,7 +5,7 @@
     yt-dlp
   ];
 
-  # gruvbox colors live in config.py
+  # gotham colors live in config.py
   xdg.configFile."qutebrowser/config.py".source = ./config.py;
 
   # instance lists per frontend; first entry is the default.

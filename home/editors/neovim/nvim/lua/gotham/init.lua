@@ -1,48 +1,48 @@
--- Gruvbox dark hard for neovim: one static palette, every highlight group is built from it.
+-- Gotham for neovim: one static palette, every highlight group is built from it.
 local M = {}
 
--- gruvbox dark hard, expressed as material-style roles
+-- gotham, expressed as material-style roles
 local palette = {
-  primary = "#fabd2f",
-  on_primary = "#1d2021",
-  primary_container = "#5b4c25",
-  on_primary_container = "#fabd2f",
-  secondary = "#8ec07c",
-  on_secondary = "#1d2021",
-  secondary_container = "#3d4d3a",
-  on_secondary_container = "#8ec07c",
-  tertiary = "#d3869b",
-  on_tertiary = "#1d2021",
-  tertiary_container = "#503d43",
-  on_tertiary_container = "#d3869b",
-  error = "#fb4934",
-  on_error = "#1d2021",
-  error_container = "#5b2b26",
-  on_error_container = "#fb4934",
-  background = "#1d2021",
-  on_background = "#ebdbb2",
-  surface = "#1d2021",
-  on_surface = "#ebdbb2",
-  surface_variant = "#3c3836",
-  on_surface_variant = "#bdae93",
-  outline = "#928374",
-  outline_variant = "#504945",
-  surface_dim = "#141617",
-  surface_bright = "#504945",
-  surface_container_lowest = "#141617",
-  surface_container_low = "#282828",
-  surface_container = "#282828",
-  surface_container_high = "#3c3836",
-  surface_container_highest = "#504945",
+  primary = "#33859e",
+  on_primary = "#0a0f14",
+  primary_container = "#16323d",
+  on_primary_container = "#33859e",
+  secondary = "#26a98b",
+  on_secondary = "#0a0f14",
+  secondary_container = "#123d38",
+  on_secondary_container = "#26a98b",
+  tertiary = "#d26937",
+  on_tertiary = "#0a0f14",
+  tertiary_container = "#462a1e",
+  on_tertiary_container = "#d26937",
+  error = "#c33027",
+  on_error = "#0a0f14",
+  error_container = "#42191a",
+  on_error_container = "#c33027",
+  background = "#0a0f14",
+  on_background = "#99d1ce",
+  surface = "#0a0f14",
+  on_surface = "#99d1ce",
+  surface_variant = "#091f2e",
+  on_surface_variant = "#599cab",
+  outline = "#3e7786",
+  outline_variant = "#0a3749",
+  surface_dim = "#070b0f",
+  surface_bright = "#0a3749",
+  surface_container_lowest = "#070b0f",
+  surface_container_low = "#11151c",
+  surface_container = "#11151c",
+  surface_container_high = "#091f2e",
+  surface_container_highest = "#0a3749",
 
-  -- raw gruvbox hues, used where the three material accents aren't enough
-  red = "#fb4934",
-  orange = "#fe8019",
-  yellow = "#fabd2f",
-  green = "#b8bb26",
-  aqua = "#8ec07c",
-  blue = "#83a598",
-  purple = "#d3869b",
+  -- raw gotham hues, used where the three material accents aren't enough
+  red = "#c33027",
+  orange = "#d26937",
+  yellow = "#edb443",
+  green = "#26a98b",
+  aqua = "#33859e",
+  blue = "#3b8eab",
+  purple = "#888ca6",
 }
 
 local function rgb(hex)
@@ -77,7 +77,7 @@ function M.apply()
   local sel = mix(c.surface, c.primary, 0.22)
   local warn = c.orange
 
-  -- syntax roles, following gruvbox's own assignments
+  -- syntax roles
   local p = {
     kw = c.red,
     fn = c.green,
@@ -278,11 +278,11 @@ function M.apply()
     vim.g["terminal_color_" .. (i + 7)] = mix(col, c.on_surface, 0.25)
   end
 
-  vim.g.colors_name = "gruvbox"
+  vim.g.colors_name = "gotham"
 end
 
 function M.setup()
-  vim.cmd.colorscheme("gruvbox")
+  vim.cmd.colorscheme("gotham")
 end
 
 return M

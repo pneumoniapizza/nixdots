@@ -16,30 +16,30 @@
       };
 
       colors-dark = {
-        background = "1d2021";
-        foreground = "ebdbb2";
-        selection-foreground = "ebdbb2";
-        selection-background = "504945";
-        cursor = "1d2021 ebdbb2";
-        urls = "fabd2f";
+        background = "0a0f14";
+        foreground = "99d1ce";
+        selection-foreground = "99d1ce";
+        selection-background = "0a3749";
+        cursor = "0a0f14 99d1ce";
+        urls = "33859e";
 
-        regular0 = "282828"; # black
-        regular1 = "cc241d"; # red
-        regular2 = "98971a"; # green
-        regular3 = "d79921"; # yellow
-        regular4 = "458588"; # blue
-        regular5 = "b16286"; # magenta
-        regular6 = "689d6a"; # cyan
-        regular7 = "a89984"; # white
+        regular0 = "11151c"; # black
+        regular1 = "c33027"; # red
+        regular2 = "26a98b"; # green
+        regular3 = "edb443"; # yellow
+        regular4 = "3b8eab"; # blue
+        regular5 = "888ca6"; # magenta
+        regular6 = "33859e"; # cyan
+        regular7 = "599cab"; # white
 
-        bright0 = "928374";
-        bright1 = "fb4934";
-        bright2 = "b8bb26";
-        bright3 = "fabd2f";
-        bright4 = "83a598";
-        bright5 = "d3869b";
-        bright6 = "8ec07c";
-        bright7 = "ebdbb2";
+        bright0 = "3e7786";
+        bright1 = "d26937";
+        bright2 = "26a98b";
+        bright3 = "edb443";
+        bright4 = "3b8eab";
+        bright5 = "888ca6";
+        bright6 = "33859e";
+        bright7 = "99d1ce";
       };
 
       scrollback.lines = 10000;

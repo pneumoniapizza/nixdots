@@ -6,17 +6,17 @@
     swayimg.text.font = "JetBrainsMono Nerd Font"
 
     -- info overlay
-    swayimg.text.color = 0xffebdbb2
+    swayimg.text.color = 0xff99d1ce
 
     -- single image view
-    swayimg.viewer.set_window_background(0xff1d2021)
-    swayimg.viewer.mark_color = 0xeefabd2f
+    swayimg.viewer.set_window_background(0xff0a0f14)
+    swayimg.viewer.mark_color = 0xee33859e
 
     -- gallery (thumbnail grid)
-    swayimg.gallery.window_color = 0xff1d2021
-    swayimg.gallery.unselected_color = 0xff282828
-    swayimg.gallery.selected_color = 0xff3c3836
-    swayimg.gallery.border_color = 0xfffabd2f
-    swayimg.gallery.mark_color = 0xeefabd2f
+    swayimg.gallery.window_color = 0xff0a0f14
+    swayimg.gallery.unselected_color = 0xff11151c
+    swayimg.gallery.selected_color = 0xff091f2e
+    swayimg.gallery.border_color = 0xff33859e
+    swayimg.gallery.mark_color = 0xee33859e
   '';
 }

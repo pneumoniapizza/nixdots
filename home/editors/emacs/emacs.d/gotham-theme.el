@@ -1,29 +1,29 @@
-;;; gruvbox-theme.el --- Gruvbox dark hard theme for Emacs -*- lexical-binding: t; -*-
-(deftheme gruvbox "Gruvbox dark hard.")
+;;; gotham-theme.el --- Gotham theme for Emacs -*- lexical-binding: t; -*-
+(deftheme gotham "Gotham.")
 
-(let ((bg "#1d2021")
-      (fg "#ebdbb2")
-      (surface-container "#282828")
-      (primary "#fabd2f")
-      (primary-container "#5b4c25")
-      (on-primary-container "#fabd2f")
-      (secondary "#8ec07c")
-      (secondary-container "#3d4d3a")
-      (on-secondary-container "#8ec07c")
-      (tertiary "#d3869b")
-      (tertiary-container "#503d43")
-      (error-color "#fb4934")
-      (outline "#928374")
-      ;; raw gruvbox hues for syntax
-      (red "#fb4934")
-      (orange "#fe8019")
-      (yellow "#fabd2f")
-      (green "#b8bb26")
-      (aqua "#8ec07c")
-      (blue "#83a598")
-      (purple "#d3869b"))
+(let ((bg "#0a0f14")
+      (fg "#99d1ce")
+      (surface-container "#11151c")
+      (primary "#33859e")
+      (primary-container "#16323d")
+      (on-primary-container "#33859e")
+      (secondary "#26a98b")
+      (secondary-container "#123d38")
+      (on-secondary-container "#26a98b")
+      (tertiary "#d26937")
+      (tertiary-container "#462a1e")
+      (error-color "#c33027")
+      (outline "#3e7786")
+      ;; raw gotham hues for syntax
+      (red "#c33027")
+      (orange "#d26937")
+      (yellow "#edb443")
+      (green "#26a98b")
+      (aqua "#33859e")
+      (blue "#3b8eab")
+      (purple "#888ca6"))
   (custom-theme-set-faces
-   'gruvbox
+   'gotham
    ;; --- core UI ---
    `(default ((t (:background ,bg :foreground ,fg))))
    `(region ((t (:background ,secondary-container :foreground ,on-secondary-container))))
@@ -96,4 +96,4 @@
    ;; --- eglot semantic token faces (if you switch clients later) ---
    `(eglot-highlight-symbol-face ((t (:background ,secondary-container))))))
 
-(provide-theme 'gruvbox)
+(provide-theme 'gotham)

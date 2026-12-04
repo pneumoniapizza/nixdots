@@ -12,47 +12,47 @@
       statusbar-home-tilde = true;
       window-title-home-tilde = true;
 
-      # recolor pages in gruvbox (toggle with Ctrl+R)
+      # recolor pages in gotham (toggle with Ctrl+R)
       recolor = true;
       recolor-keephue = true;
       highlight-transparency = 0.4;
     };
 
     extraConfig = ''
-      set default-bg                  "#1d2021"
-      set default-fg                  "#ebdbb2"
+      set default-bg                  "#0a0f14"
+      set default-fg                  "#99d1ce"
 
-      set statusbar-bg                "#282828"
-      set statusbar-fg                "#ebdbb2"
+      set statusbar-bg                "#11151c"
+      set statusbar-fg                "#99d1ce"
 
-      set inputbar-bg                 "#282828"
-      set inputbar-fg                 "#ebdbb2"
+      set inputbar-bg                 "#11151c"
+      set inputbar-fg                 "#99d1ce"
 
-      set notification-bg             "#3c3836"
-      set notification-fg             "#ebdbb2"
-      set notification-error-bg       "#5b2b26"
-      set notification-error-fg       "#fb4934"
-      set notification-warning-bg     "#503d43"
-      set notification-warning-fg     "#d3869b"
+      set notification-bg             "#091f2e"
+      set notification-fg             "#99d1ce"
+      set notification-error-bg       "#42191a"
+      set notification-error-fg       "#c33027"
+      set notification-warning-bg     "#462a1e"
+      set notification-warning-fg     "#d26937"
 
-      set completion-bg               "#282828"
-      set completion-fg               "#bdae93"
-      set completion-group-bg         "#3c3836"
-      set completion-group-fg         "#fabd2f"
-      set completion-highlight-bg     "#fabd2f"
-      set completion-highlight-fg     "#1d2021"
+      set completion-bg               "#11151c"
+      set completion-fg               "#599cab"
+      set completion-group-bg         "#091f2e"
+      set completion-group-fg         "#33859e"
+      set completion-highlight-bg     "#33859e"
+      set completion-highlight-fg     "#0a0f14"
 
-      set index-bg                    "#1d2021"
-      set index-fg                    "#ebdbb2"
-      set index-active-bg             "#fabd2f"
-      set index-active-fg             "#1d2021"
+      set index-bg                    "#0a0f14"
+      set index-fg                    "#99d1ce"
+      set index-active-bg             "#33859e"
+      set index-active-fg             "#0a0f14"
 
-      set highlight-color             "#fabd2f"
-      set highlight-fg                "#d3869b"
-      set highlight-active-color      "#d3869b"
+      set highlight-color             "#33859e"
+      set highlight-fg                "#d26937"
+      set highlight-active-color      "#d26937"
 
-      set recolor-lightcolor          "#1d2021"
-      set recolor-darkcolor           "#ebdbb2"
+      set recolor-lightcolor          "#0a0f14"
+      set recolor-darkcolor           "#99d1ce"
     '';
   };
 }

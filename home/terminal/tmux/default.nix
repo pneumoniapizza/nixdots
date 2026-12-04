@@ -26,7 +26,7 @@
         plugin = tmux-floax; # prefix+p
         extraConfig = ''
           set -g @floax-bind 'p'
-          set -g @floax-border-color '#fabd2f'
+          set -g @floax-border-color '#33859e'
           set -g @floax-width '80%'
           set -g @floax-height '80%'
         '';
@@ -63,18 +63,18 @@
       set -g popup-border-lines single
       set -g menu-border-lines single
 
-      # gruvbox palette used by the statusline below
-      set -g @c_primary "#fabd2f"
-      set -g @c_on_primary "#1d2021"
-      set -g @c_secondary "#8ec07c"
-      set -g @c_on_secondary "#1d2021"
-      set -g @c_tertiary "#d3869b"
-      set -g @c_on_tertiary "#1d2021"
-      set -g @c_bar "#282828"
-      set -g @c_seg "#4e4324"
-      set -g @c_fg "#ebdbb2"
-      set -g @c_dim "#bdae93"
-      set -g @c_outline "#928374"
+      # gotham palette used by the statusline below
+      set -g @c_primary "#33859e"
+      set -g @c_on_primary "#0a0f14"
+      set -g @c_secondary "#26a98b"
+      set -g @c_on_secondary "#0a0f14"
+      set -g @c_tertiary "#d26937"
+      set -g @c_on_tertiary "#0a0f14"
+      set -g @c_bar "#11151c"
+      set -g @c_seg "#132932"
+      set -g @c_fg "#99d1ce"
+      set -g @c_dim "#599cab"
+      set -g @c_outline "#3e7786"
 
       # same flat, icon-free layout as the nvim statusline (core/statusline.lua):
       #   [ MODE ] windows ........ host :: command [ time ][ date ]
@@ -118,25 +118,25 @@
       bind -T copy-mode-vi C-l select-pane -R
       bind C-l send-keys C-l        # prefix+Ctrl+l = clear screen
 
-      # gruvbox dark hard
-      set -g status-style "bg=#282828,fg=#bdae93"
-      set -g window-status-style "fg=#bdae93,bg=#282828"
-      set -g window-status-current-style "bg=#282828,none"
-      set -g window-status-activity-style "fg=#d3869b,bg=#282828"
-      set -g window-status-bell-style "fg=#fb4934,bg=#282828,bold"
-      set -g pane-border-style "fg=#504945"
-      set -g pane-active-border-style "fg=#fabd2f"
-      set -g display-panes-colour "#8ec07c"
-      set -g display-panes-active-colour "#fabd2f"
-      set -g message-style "bg=#3c3836,fg=#ebdbb2"
-      set -g message-command-style "bg=#3c3836,fg=#fabd2f"
-      set -g mode-style "bg=#5b4c25,fg=#fabd2f"
-      set -g clock-mode-colour "#fabd2f"
-      set -g menu-style "bg=#3c3836,fg=#ebdbb2"
-      set -g menu-selected-style "bg=#fabd2f,fg=#1d2021"
-      set -g menu-border-style "fg=#504945"
-      set -g popup-style "bg=#282828"
-      set -g popup-border-style "fg=#504945"
+      # gotham
+      set -g status-style "bg=#11151c,fg=#599cab"
+      set -g window-status-style "fg=#599cab,bg=#11151c"
+      set -g window-status-current-style "bg=#11151c,none"
+      set -g window-status-activity-style "fg=#d26937,bg=#11151c"
+      set -g window-status-bell-style "fg=#c33027,bg=#11151c,bold"
+      set -g pane-border-style "fg=#0a3749"
+      set -g pane-active-border-style "fg=#33859e"
+      set -g display-panes-colour "#26a98b"
+      set -g display-panes-active-colour "#33859e"
+      set -g message-style "bg=#091f2e,fg=#99d1ce"
+      set -g message-command-style "bg=#091f2e,fg=#33859e"
+      set -g mode-style "bg=#16323d,fg=#33859e"
+      set -g clock-mode-colour "#33859e"
+      set -g menu-style "bg=#091f2e,fg=#99d1ce"
+      set -g menu-selected-style "bg=#33859e,fg=#0a0f14"
+      set -g menu-border-style "fg=#0a3749"
+      set -g popup-style "bg=#11151c"
+      set -g popup-border-style "fg=#0a3749"
     '';
   };
 }

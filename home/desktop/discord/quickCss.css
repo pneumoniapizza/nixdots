@@ -91,39 +91,39 @@ body {
     --colors: on; /* off: discord default colors, on: midnight custom colors */
 
     /* text colors */
-    --text-0: #1d2021;               /* text on colored elements */
-    --text-1: #ebdbb2;            /* other normally white text */
-    --text-2: #ebdbb2;            /* headings and important text */
-    --text-3: #bdae93;    /* normal text */
-    --text-4: #bdae93;    /* icon buttons and channels */
-    --text-5: #928374;               /* muted channels/chats and timestamps */
+    --text-0: #0a0f14;               /* text on colored elements */
+    --text-1: #99d1ce;            /* other normally white text */
+    --text-2: #99d1ce;            /* headings and important text */
+    --text-3: #599cab;    /* normal text */
+    --text-4: #599cab;    /* icon buttons and channels */
+    --text-5: #3e7786;               /* muted channels/chats and timestamps */
 
     /* background and dark colors */
-    --bg-1: #3c3836;                     /* dark buttons when clicked */
-    --bg-2: #3c3836;              /* dark buttons */
-    --bg-3: #282828;               /* spacing, secondary elements */
-    --bg-4: #1d2021;                             /* main background color */
-    --hover: #504945;                     /* channels and buttons when hovered */
-    --active: #504945;                    /* channels and buttons when clicked or selected */
-    --message-hover: #504945;             /* messages when hovered */
+    --bg-1: #091f2e;                     /* dark buttons when clicked */
+    --bg-2: #091f2e;              /* dark buttons */
+    --bg-3: #11151c;               /* spacing, secondary elements */
+    --bg-4: #0a0f14;                             /* main background color */
+    --hover: #0a3749;                     /* channels and buttons when hovered */
+    --active: #0a3749;                    /* channels and buttons when clicked or selected */
+    --message-hover: #0a3749;             /* messages when hovered */
 
     /* accent colors */
-    --accent-1: #d3869b;            /* links */
-    --accent-2: #fabd2f;             /* general unread/mention elements, some icons when active */
-    --accent-3: #fabd2f;             /* accent buttons */
-    --accent-4: #504945;      /* accent buttons when hovered */
-    --accent-5: #d79921;   /* accent buttons when clicked */
-    --accent-new: #fabd2f;   /* user panel mute & deafen buttons */
-    --mention:  #1d2021;             /* mentions & mention messages */
-    --mention-hover: #504945; /* mentions & mention messages when hovered */
+    --accent-1: #33859e;            /* links */
+    --accent-2: #33859e;             /* general unread/mention elements, some icons when active */
+    --accent-3: #33859e;             /* accent buttons */
+    --accent-4: #0a3749;      /* accent buttons when hovered */
+    --accent-5: #2b6d82;   /* accent buttons when clicked */
+    --accent-new: #33859e;   /* user panel mute & deafen buttons */
+    --mention:  #0a0f14;             /* mentions & mention messages */
+    --mention-hover: #0a3749; /* mentions & mention messages when hovered */
     --reply: linear-gradient(to right, color-mix(in hsl, var(--text-3), transparent 90%) 40%, transparent); /* background of messages that reply to you */
     --reply-hover: linear-gradient(to right, color-mix(in hsl, var(--text-3), transparent 95%) 40%, transparent); /* background of messages that reply to you when hovered */
 
     /* color of status indicators and window controls */
-    --online-indicator: #b8bb26;     /* change to #23a55a for default green */
-    --dnd-indicator: #fb4934;                  /* change to #f13f43 for default red */
-    --idle-indicator: #d79921;    /* change to #f0b232 for default yellow */
-    --streaming-indicator: #1d2021;       /* change to #593695 for default purple */
+    --online-indicator: #26a98b;     /* change to #23a55a for default green */
+    --dnd-indicator: #c33027;                  /* change to #f13f43 for default red */
+    --idle-indicator: #edb443;    /* change to #f0b232 for default yellow */
+    --streaming-indicator: #0a0f14;       /* change to #593695 for default purple */
     --offline: var(--text-4); /* change to #82838b for default offline color */
 
     /* border colors */
