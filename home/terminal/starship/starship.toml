@@ -23,6 +23,7 @@ blue    = '#3b8eab'
 mauve   = '#888ca6'
 subtext = '#599cab'
 
+# ── location ──────────────────────────────────────────────────
 [directory]
 style = 'fg:green'
 format = '[$path]($style)'
@@ -30,17 +31,21 @@ truncation_length = 0
 truncate_to_repo = false
 home_symbol = '~'
 
+# ── git ───────────────────────────────────────────────────────
+# ~/dots on main *
 [git_branch]
 symbol = ''
 style = 'fg:blue'
 format = '[ on ](fg:subtext)[$symbol$branch]($style)'
 
+# single "*" when the tree is dirty (any staged/unstaged/untracked change)
 [custom.git_dirty]
 when = 'git status --porcelain 2>/dev/null | grep -q .'
 command = 'printf "*"'
 style = 'fg:yellow'
 format = '[ $output]($style)'
 
+# only ahead/behind arrows; dirtiness is the "*" above
 [git_status]
 style = 'fg:subtext'
 format = '([ $ahead_behind]($style))'
@@ -49,6 +54,7 @@ behind = '⇣${count}'
 diverged = '⇕⇡${ahead_count}⇣${behind_count}'
 up_to_date = ''
 
+# ── environment ───────────────────────────────────────────────
 [nix_shell]
 symbol = ' '
 impure_msg = 'impure'
@@ -91,6 +97,7 @@ symbol = ' '
 style = 'fg:blue'
 format = '[ via ](fg:subtext)[$symbol($version)]($style)'
 
+# ── state of the last command ─────────────────────────────────
 [jobs]
 symbol = '✦'
 number_threshold = 1
@@ -108,12 +115,14 @@ min_time = 2000
 style = 'fg:subtext'
 format = '[ took $duration]($style)'
 
+# ── right prompt ──────────────────────────────────────────
 [time]
 disabled = false
 time_format = '%H:%M'
 style = 'fg:subtext'
 format = '[$time]($style)'
 
+# ── prompt character ──────────────────────────────────────────
 [character]
 format = '$symbol '
 success_symbol = '[\$](fg:orange)'

@@ -33,6 +33,7 @@
     ./zathura
     # ./qutebrowser
     ./librewolf
+    ./browsers
     ./swayimg
     ./mimeapps
     ./wallpaper

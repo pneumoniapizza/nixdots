@@ -8,7 +8,6 @@
     pear-desktop
     vesktop
     equibop
-    firefox
     brave-origin
     qbittorrent
     mpv

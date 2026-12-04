@@ -40,7 +40,7 @@
         exit 1
       fi
 
-      choice=$(cd "$dir" && find . -type f \( -iname '*.png' -o -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.webp' -o -iname '*.gif' \) \
+      choice=$(cd "$dir" && find -L . -type f \( -iname '*.png' -o -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.webp' -o -iname '*.gif' \) \
         | sed 's|^\./||' | sort \
         | fuzzel --dmenu --prompt "wallpaper " --width 50 --lines 12) || exit 0
       [ -n "$choice" ] || exit 0
@@ -55,4 +55,11 @@
   };
 in {
   home.packages = [wall-backdrop wallpaper-picker];
+
+  # Gotham wallpapers from the repo show up in the picker as gotham/<name>.
+  # Regenerate at your resolution with: python3 gen.py WIDTH HEIGHT (this folder)
+  home.file."Pictures/wallpapers/gotham" = {
+    source = ../../../assets/wallpapers;
+    recursive = true;
+  };
 }

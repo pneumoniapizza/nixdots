@@ -28,7 +28,7 @@ flake.nix        inputs + nixosConfigurations.zeus + homeConfigurations.daksh
 hosts/zeus/      machine config and hardware-configuration.nix
 modules/         NixOS modules (boot, graphics, gaming, services, ...)
 home/            Home Manager config
-  desktop/       niri, waybar, fuzzel, dunst, swayosd, swaylock, GTK/Qt, wallpaper
+  desktop/       niri, waybar, fuzzel, dunst, swayosd, swaylock, GTK/Qt, browsers (firefox, librewolf, brave theme), wallpaper
   editors/       neovim (active), emacs, helix (disabled)
   terminal/      fish, foot, kitty, tmux, yazi
 assets/          screenshots
