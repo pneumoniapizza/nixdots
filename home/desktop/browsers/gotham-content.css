@@ -47,3 +47,12 @@
 @-moz-document url("about:blank"), url("about:newtab"), url("about:home") {
   html, body { background-color: #0a0f14 !important; }
 }
+
+:root {
+  --border-radius-tiny: 0px !important;
+  --border-radius-small: 0px !important;
+  --border-radius-medium: 0px !important;
+  --border-radius-large: 0px !important;
+  --border-radius-circle: 0px !important;
+}
+*, *::before, *::after { border-radius: 0 !important; }

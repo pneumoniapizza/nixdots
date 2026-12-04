@@ -19,7 +19,7 @@ layout {
     always-center-single-column
     default-column-width
     focus-ring {
-        on
+        off
         width 2
     }
     shadow {

@@ -27,7 +27,6 @@
 window#waybar {
 	background-color: @bar;
 	color: @fg-dim;
-	border-bottom: 2px solid @primary;
 }
 
 /* ── Tooltips (NormalFloat + FloatBorder, winborder = single) ─ */

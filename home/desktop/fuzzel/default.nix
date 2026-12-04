@@ -96,7 +96,7 @@ in {
         border = "33859eff";
       };
       border = {
-        width = 2;
+        width = 0;
         radius = 0;
       };
     };
