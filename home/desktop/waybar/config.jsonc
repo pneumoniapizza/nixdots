@@ -5,7 +5,7 @@
 		"position": "top",
 		"reload_style_on_change": true,
 		"gtk-layer-shell": true,
-		"height": 26,
+		"height": 30,
 		"layer": "top",
 		"modules-left": [
 			"custom/notification",
