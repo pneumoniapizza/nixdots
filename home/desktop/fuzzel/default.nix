@@ -97,7 +97,7 @@ in {
       };
       border = {
         width = 2;
-        radius = 12;
+        radius = 0;
       };
     };
   };

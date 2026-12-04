@@ -108,3 +108,94 @@ tooltip { background-color: var(--g-alt) !important; color: var(--g-fg) !importa
 /* find bar, notifications, scrollbars in chrome */
 findbar, .notificationbox-stack, notification { background-color: var(--g-alt) !important; color: var(--g-fg) !important; }
 * { scrollbar-color: var(--g-muted) var(--g-bg); }
+
+
+/* Minimal Firefox UI (userChrome.css). Layer on top of gotham-chrome.css. */
+:root {
+  --m-radius: 0px;
+  font-family: "JetBrainsMono Nerd Font", monospace !important;
+  font-size: 10pt !important;
+  --tab-border-radius: var(--m-radius) !important;
+  --toolbarbutton-border-radius: var(--m-radius) !important;
+  --panel-border-radius: var(--m-radius) !important;
+}
+
+/* remove clutter */
+#firefox-view-button, #alltabs-button, #tabs-newtab-button, #new-tab-button,
+.titlebar-spacer, .tab-close-button, .tab-secondary-label, .tab-context-line,
+#PanelUI-button, #unified-extensions-button, #fxa-toolbar-menu-button,
+#downloads-button, #nav-bar-overflow-button, #sidebar-button, #home-button,
+#tracking-protection-icon-container, #identity-box, #page-action-buttons,
+#urlbar-zoom-button, #reader-mode-button, #pageActionButton,
+#urlbar-searchmode-switcher, #urlbar-go-button, #urlbar-label-box,
+#nav-bar-customization-target > toolbarseparator { display: none !important; }
+
+/* flat, borderless chrome */
+#navigator-toolbox, #nav-bar, #TabsToolbar, #toolbar-menubar {
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* tabs: slim, flat, selected one underlined */
+.tabbrowser-tab { padding-inline: 2px !important; }
+.tab-background {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  outline: none !important;
+  margin-block: 3px !important;
+}
+.tabbrowser-tab:hover:not([selected]) .tab-background {
+  background: color-mix(in srgb, currentColor 8%, transparent) !important;
+}
+.tab-label { opacity: 0.55; transition: opacity 0.15s ease; }
+.tabbrowser-tab[selected] .tab-label { opacity: 1; }
+.tabbrowser-tab[selected] .tab-background {
+  background: transparent !important;
+  border-bottom: 2px solid currentColor !important;
+  border-radius: 0 !important;
+}
+
+/* hide the tab bar when only one tab is open */
+#TabsToolbar:has(#tabbrowser-tabs tab:only-of-type) {
+  visibility: collapse !important;
+}
+
+/* urlbar: no box, centered, soft highlight on focus */
+#urlbar-background {
+  border: none !important;
+  box-shadow: none !important;
+  border-radius: var(--m-radius) !important;
+  background: color-mix(in srgb, currentColor 6%, transparent) !important;
+}
+#urlbar[focused] #urlbar-background {
+  background: color-mix(in srgb, currentColor 10%, transparent) !important;
+}
+#urlbar:not([focused]) #urlbar-input { text-align: center !important; }
+
+/* suggestion list */
+.urlbarView-row { border-radius: var(--m-radius) !important; }
+.urlbarView-row-inner { padding: 5px 12px !important; }
+.urlbarView-favicon, .urlbarView-type-icon { display: none !important; }
+
+/* no rounded corners anywhere in the browser UI */
+:root, :host, panel, menupopup {
+  --border-radius-tiny: 0px !important;
+  --border-radius-small: 0px !important;
+  --border-radius-medium: 0px !important;
+  --border-radius-large: 0px !important;
+  --border-radius-xlarge: 0px !important;
+  --border-radius-circle: 0px !important;
+  --tab-border-radius: 0px !important;
+  --toolbarbutton-border-radius: 0px !important;
+  --toolbarbutton-inner-padding: 6px !important;
+  --panel-border-radius: 0px !important;
+  --arrowpanel-border-radius: 0px !important;
+  --urlbar-container-radius: 0px !important;
+  --urlbar-icon-border-radius: 0px !important;
+  --urlbarView-item-border-radius: 0px !important;
+  --menuitem-border-radius: 0px !important;
+  --menuitem-padding: 6px 10px !important;
+}
+*, *::before, *::after { border-radius: 0 !important; }
+#urlbar-input-container { padding-inline: 8px !important; }

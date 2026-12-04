@@ -48,6 +48,8 @@
     @define-color thumbnail_fg_color ${p.fg};
     @define-color shade_color ${p.bgDim};
     @define-color scrollbar_outline_color ${p.border};
+
+    * { border-radius: 0; }
   '';
 
   # Qt: qt5ct/qt6ct with the Fusion style, which follows this palette fully.

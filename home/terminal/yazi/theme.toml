@@ -10,12 +10,12 @@ marker_cut = { fg = "#c33027", bg = "#c33027" }
 marker_marked = { fg = "#26a98b", bg = "#26a98b" }
 border_style = { fg = "#0a3749" }
 
-# rounded cursor: pill ends around the hovered row
+# square cursor: no pill ends
 [indicator]
 parent  = { reversed = true }
 current = { reversed = true }
 preview = { underline = true }
-padding = { open = "\ue0b6", close = "\ue0b4" }
+padding = { open = "█", close= "█" }
 
 [tabs]
 active = { fg = "#0a0f14", bg = "#33859e" }
@@ -23,14 +23,19 @@ inactive = { fg = "#599cab", bg = "#11151c" }
 
 [mode]
 normal_main = { fg = "#0a0f14", bg = "#33859e", bold = true }
-normal_alt  = { fg = "#33859e", bg = "#091f2e" }
+normal_alt  = { fg = "#99d1ce", bg = "#132932" }
 select_main = { fg = "#0a0f14", bg = "#26a98b", bold = true }
-select_alt  = { fg = "#26a98b", bg = "#091f2e" }
+select_alt  = { fg = "#99d1ce", bg = "#132932" }
 unset_main  = { fg = "#0a0f14", bg = "#d26937", bold = true }
-unset_alt   = { fg = "#d26937", bg = "#091f2e" }
+unset_alt  = { fg = "#99d1ce", bg = "#132932" }
 
 [status]
-overall = { bg = "#11151c" }
+overall = { bg = "#11151c", fg = "#599cab" }
+sep_left  = { open = "", close = "" }
+sep_right = { open = "", close = "" }
+progress_label  = { fg = "#99d1ce", bg = "#132932", bold = true }
+progress_normal = { fg = "#33859e", bg = "#132932" }
+progress_error  = { fg = "#c33027", bg = "#132932" }
 perm_type  = { fg = "#33859e" }
 perm_read  = { fg = "#d26937" }
 perm_write = { fg = "#c33027" }
@@ -66,6 +71,8 @@ rules = [
   { mime = "image/*", fg = "#d26937" },
   { mime = "{video,audio}/*", fg = "#26a98b" },
   { mime = "application/{zip,rar,7z*,tar,gzip,xz,zstd,bzip*}", fg = "#c33027" },
+  { mime = "application/pdf", fg = "#edb443" },
+  { url = "*", is = "link", fg = "#3b8eab" },
   { url = "*", is = "orphan", fg = "#c33027" },
   { url = "*", is = "exec", fg = "#26a98b" },
 ]
@@ -74,3 +81,39 @@ rules = [
 prepend_conds = [
   { "if" = "dir", text = "\uf07b", fg = "#33859e" },
 ]
+
+# popups: same flat plain borders as input/pick/tasks
+[confirm]
+border = { fg = "#33859e" }
+border_set = { as = "plain" }
+title = { fg = "#33859e", bold = true }
+content = { fg = "#99d1ce" }
+list = { fg = "#599cab" }
+btn_yes = { reversed = true }
+btn_no = { fg = "#599cab" }
+
+[completion]
+border = { fg = "#33859e" }
+border_set = { as = "plain" }
+active = { fg = "#33859e", bg = "#16323d", bold = true }
+
+[help]
+on = { fg = "#33859e" }
+run = { fg = "#26a98b" }
+desc = { fg = "#599cab" }
+hovered = { fg = "#33859e", bg = "#16323d", bold = true }
+footer = { fg = "#599cab", bg = "#11151c" }
+
+[notify]
+title_info  = { fg = "#3b8eab" }
+title_warn  = { fg = "#d26937" }
+title_error = { fg = "#c33027" }
+
+# git.yazi marks (same hues as gitsigns in nvim: add=green, change=primary, delete=red)
+[git]
+modified  = { fg = "#33859e" }
+added     = { fg = "#26a98b" }
+untracked = { fg = "#d26937" }
+ignored   = { fg = "#3e7786" }
+deleted   = { fg = "#c33027" }
+updated   = { fg = "#edb443" }

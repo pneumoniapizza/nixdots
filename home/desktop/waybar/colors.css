@@ -1,13 +1,36 @@
-@define-color bg            #0a0f14;
-@define-color bg-alt        #11151c;
-@define-color bg-hover      #091f2e;
-@define-color fg            #99d1ce;
-@define-color fg-muted      #599cab;
-@define-color primary       #33859e;
-@define-color secondary     #26a98b;
-@define-color tertiary      #d26937;
-@define-color warning       #d26937;
-@define-color error         #c33027;
-@define-color outline       #3e7786;
-@define-color outline-alt   #0a3749;
-@define-color accent        #33859e;
+/* Gotham — synced 1:1 with Neovim's lua/gotham/init.lua & lua/core/statusline.lua */
+
+/* surfaces */
+@define-color bg                  #0a0f14; /* surface / on_primary */
+@define-color bg-dim              #070b0f; /* surface_dim */
+@define-color bar                 #11151c; /* surface_container (StatusLine / StlBody bg) */
+@define-color seg                 #132932; /* Visual / StlSeg bg: mix(#0a0f14, #33859e, 0.22) */
+@define-color bg-hover            #091f2e; /* surface_container_high */
+
+/* foregrounds & borders */
+@define-color fg                  #99d1ce; /* on_surface (StlSeg fg) */
+@define-color fg-dim              #599cab; /* on_surface_variant (StlBody fg) */
+@define-color outline             #3e7786; /* outline (StlDim / FloatBorder) */
+@define-color outline-alt         #0a3749; /* outline_variant (WinSeparator) */
+
+/* material roles (Neovim mode & diagnostic accents) */
+@define-color primary             #33859e; /* StlModeNormal bg */
+@define-color on-primary          #0a0f14; /* StlModeNormal fg */
+@define-color primary-container   #16323d; /* PmenuSel / StlModeCommand bg */
+
+@define-color secondary           #26a98b; /* StlModeVisual bg */
+@define-color on-secondary        #0a0f14; /* StlModeVisual fg */
+@define-color secondary-container #123d38; /* StlModeTerminal bg */
+
+@define-color tertiary            #d26937; /* StlModeInsert / StlWarn bg */
+@define-color on-tertiary         #0a0f14; /* StlModeInsert fg */
+@define-color tertiary-container  #462a1e; /* Search bg */
+
+@define-color error               #c33027; /* StlModeReplace / StlError bg */
+@define-color on-error            #0a0f14; /* StlModeReplace fg */
+@define-color error-container     #42191a;
+
+/* raw gotham accents */
+@define-color yellow              #edb443;
+@define-color blue                #3b8eab;
+@define-color purple              #888ca6;

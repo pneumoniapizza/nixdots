@@ -55,11 +55,4 @@
   };
 in {
   home.packages = [wall-backdrop wallpaper-picker];
-
-  # Gotham wallpapers from the repo show up in the picker as gotham/<name>.
-  # Regenerate at your resolution with: python3 gen.py WIDTH HEIGHT (this folder)
-  home.file."Pictures/wallpapers/gotham" = {
-    source = ../../../assets/wallpapers;
-    recursive = true;
-  };
 }

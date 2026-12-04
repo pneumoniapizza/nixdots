@@ -5,79 +5,80 @@
 		"position": "top",
 		"reload_style_on_change": true,
 		"gtk-layer-shell": true,
-		"width": 1250,
-		"height": 54,
+		"height": 26,
 		"layer": "top",
-		"margin-top": 10,
-		"mod": "dock",
 		"modules-left": [
-			"custom/padd",
-			"custom/l_end",
-			"tray",
-			"battery",
-			"cpu",
-			"memory",
-			"custom/r_end"
+			"custom/notification",
+			"niri/workspaces",
+			"niri/window"
 		],
 		"modules-center": [
-			"custom/l_end",
-			"mpris",
-			"custom/r_end"
+			"mpris"
 		],
 		"modules-right": [
-			"custom/l_end",
+			"cpu",
+			"custom/sep#1",
+			"memory",
+			"custom/sep#2",
 			"backlight",
+			"custom/sep#3",
 			"pulseaudio",
+			"custom/sep#4",
 			"pulseaudio#microphone",
-			"custom/notification",
-			"clock",
-			"custom/r_end",
-			"custom/padd"
+			"tray",
+			"battery",
+			"clock"
 		],
-		"backlight": {
-			"device": "intel_backlight",
-			"format": "{icon} {percent}%",
-			"format-icons": [
-				"",
-				"",
-				"",
-				"",
-				""
-			],
-			"min-length": 6,
-			"on-scroll-down": "brightnessctl set 1%-",
-			"on-scroll-up": "brightnessctl set 1%+",
-			"rotate": 0,
-			"tooltip-format": "Brightness: {percent}%\nScroll: ±1%  ·  Middle: 50%  ·  Right: 100%",
-			"on-click-middle": "brightnessctl set 50%",
-			"on-click-right": "brightnessctl set 100%"
+		"custom/sep#1": {
+			"format": "::",
+			"tooltip": false
 		},
-		"cpu": {
-			"format": "󰍛 {usage}%",
-			"interval": 1,
-			"rotate": 0,
-			"format-alt": "󰍛 {avg_frequency} GHz",
-			"on-click-right": "${TERMINAL:-kitty} -e btop",
+		"custom/sep#2": {
+			"format": "::",
+			"tooltip": false
+		},
+		"custom/sep#3": {
+			"format": "::",
+			"tooltip": false
+		},
+		"custom/sep#4": {
+			"format": "::",
+			"tooltip": false
+		},
+		"custom/notification": {
+			"exec": "notif-status",
+			"return-type": "json",
+			"interval": 2,
+			"format": "{icon}",
+			"format-icons": {
+				"on": "NIRI",
+				"dnd": "DND"
+			},
+			"on-click": "dunstctl history-pop",
+			"on-click-middle": "dunstctl close-all",
+			"on-click-right": "dunstctl set-paused toggle",
 			"tooltip": true
+		},
+		"niri/workspaces": {
+			"format": "{index}",
+			"on-click": "activate"
+		},
+		"niri/window": {
+			"format": "{title}",
+			"max-length": 56,
+			"separate-outputs": true,
+			"icon": false
 		},
 		"mpris": {
 			"interval": 1,
-			"max-length": 47,
-			"format": "{player_icon} {dynamic}",
-			"format-paused": "{status_icon} {dynamic}",
-			"player-icons": {
-				"default": "▶",
-				"spotify": "",
-				"firefox": "",
-				"chromium": ""
-			},
-			"status-icons": {
-				"paused": "⏸"
-			},
+			"max-length": 44,
+			"format": "{dynamic}",
+			"format-paused": "paused :: {dynamic}",
 			"dynamic-order": [
 				"artist",
 				"title"
 			],
+			"dynamic-separator": " :: ",
 			"tooltip-format": "{player}: {artist} - {title}\n{album}\nClick: play/pause  ·  Right: next  ·  Middle: previous  ·  Scroll: volume",
 			"on-click": "playerctl play-pause",
 			"on-click-right": "playerctl next",
@@ -85,42 +86,47 @@
 			"on-scroll-up": "playerctl volume 0.05+",
 			"on-scroll-down": "playerctl volume 0.05-"
 		},
-		"tray": {
-			"icon-size": 18,
+		"cpu": {
+			"format": "cpu {usage:>2}%",
+			"format-alt": "cpu {avg_frequency:>3.1f}G",
+			"interval": 2,
 			"rotate": 0,
-			"spacing": 10
+			"on-click-right": "${TERMINAL:-kitty} -e btop",
+			"tooltip": true
 		},
 		"memory": {
-			"format": "󰾆 {used}GB",
-			"interval": 1,
-			"max-length": 10,
+			"format": "mem {used:>3.1f}G",
+			"format-alt": "mem {percentage:>2}%",
+			"interval": 2,
+			"max-length": 12,
 			"rotate": 0,
-			"format-alt": "󰾆 {percentage}%",
 			"tooltip-format": "RAM: {used:0.1f} / {total:0.1f} GiB\nSwap: {swapUsed:0.1f} / {swapTotal:0.1f} GiB",
 			"on-click-right": "${TERMINAL:-kitty} -e btop"
 		},
+		"backlight": {
+			"device": "intel_backlight",
+			"format": "bl {percent:>2}%",
+			"on-scroll-down": "brightnessctl set 1%-",
+			"on-scroll-up": "brightnessctl set 1%+",
+			"rotate": 0,
+			"tooltip-format": "Brightness: {percent}%\nScroll: ±1%  ·  Middle: 50%  ·  Right: 100%",
+			"on-click-middle": "brightnessctl set 50%",
+			"on-click-right": "brightnessctl set 100%"
+		},
 		"pulseaudio": {
-			"format": "{icon}  {volume}%",
-			"format-icons": {
-				"default": [
-					"",
-					"",
-					""
-				],
-				"headphone": ""
-			},
-			"format-muted": "󰖁",
+			"format": "vol {volume:>2}%",
+			"format-muted": "vol mute",
 			"on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
 			"rotate": 0,
 			"scroll-step": 5,
-			"tooltip-format": "{icon} {desc} // {volume}%\nClick: mute  ·  Right: mixer  ·  Middle: 50%",
+			"tooltip-format": "{desc} // {volume}%\nClick: mute  ·  Right: mixer  ·  Middle: 50%",
 			"on-click-right": "pwvucontrol",
 			"on-click-middle": "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.5"
 		},
 		"pulseaudio#microphone": {
 			"format": "{format_source}",
-			"format-source": " {volume}%",
-			"format-source-muted": "",
+			"format-source": "mic {volume:>2}%",
+			"format-source-muted": "mic mute",
 			"on-click": "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle",
 			"scroll-step": 5,
 			"on-click-right": "pwvucontrol",
@@ -128,33 +134,27 @@
 			"on-scroll-down": "wpctl set-volume @DEFAULT_AUDIO_SOURCE@ 5%-",
 			"tooltip-format": "Microphone: {source_volume}%\nClick: mute  ·  Right: mixer  ·  Scroll: volume"
 		},
+		"tray": {
+			"icon-size": 14,
+			"rotate": 0,
+			"spacing": 8
+		},
 		"battery": {
-			"format": " {icon} {capacity}%",
-			"format-icons": [
-				"󰂎",
-				"󰁺",
-				"󰁻",
-				"󰁼",
-				"󰁽",
-				"󰁾",
-				"󰁿",
-				"󰂀",
-				"󰂁"
-			],
-			"format-plugged": "  {capacity}%",
-			"format-charging": "  {capacity}%",
+			"format": "{capacity:>2}%",
+			"format-plugged": "ac {capacity:>2}%",
+			"format-charging": "+{capacity:>2}%",
+			"format-alt": "{time}",
 			"states": {
 				"critical": 20,
 				"good": 95,
 				"warning": 30
 			},
-			"format-alt": " {icon} {time}",
 			"tooltip-format": "{timeTo}\nPower: {power} W\nHealth: {health}%"
 		},
 		"clock": {
-			"format": " {:%H:%M:%S}",
-			"format-alt": "{:%a %d:%m}",
-			"interval": 1,
+			"format": "{:%H:%M}",
+			"format-alt": "{:%a %d %b}",
+			"interval": 30,
 			"rotate": 0,
 			"tooltip-format": "<tt>{calendar}</tt>",
 			"calendar": {
@@ -176,35 +176,6 @@
 				"on-scroll-up": "shift_up",
 				"on-scroll-down": "shift_down"
 			}
-		},
-		"custom/l_end": {
-			"format": " ",
-			"interval": "once",
-			"tooltip": false
-		},
-		"custom/padd": {
-			"format": " ",
-			"interval": "once",
-			"tooltip": false
-		},
-		"custom/r_end": {
-			"format": " ",
-			"interval": "once",
-			"tooltip": false
-		},
-		"custom/notification": {
-			"exec": "notif-status",
-			"return-type": "json",
-			"interval": 2,
-			"format": "{icon}",
-			"format-icons": {
-				"on": "󰂚",
-				"dnd": "󰂛"
-			},
-			"on-click": "dunstctl history-pop",
-			"on-click-middle": "dunstctl close-all",
-			"on-click-right": "dunstctl set-paused toggle",
-			"tooltip": true
 		}
 	}
 ]

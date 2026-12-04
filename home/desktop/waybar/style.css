@@ -1,9 +1,21 @@
 @import "colors.css";
 
+/* 1:1 mirror of Neovim's core/statusline.lua:
+ *
+ *   Neovim: [ NORMAL ][ main ] filename [+]     enc :: ff :: ft [ 42% ][ 5:4 ]
+ *   Waybar: [ NIRI ][ 1 2 3 ] window title   cpu :: mem :: vol [ 84% ][ 20:01 ]
+ *             a       b         c                  x             y      z
+ *
+ *   - a / z : solid @primary (#33859e) bg, @on-primary (#0a0f14) bold (StlModeNormal)
+ *   - b / y : tinted @seg (#132932) bg, @fg (#99d1ce)                 (StlSeg)
+ *   - c / x : plain @bar (#11151c) bg, @fg-dim (#599cab)              (StlBody)
+ *   - seps  : "::" in @outline (#3e7786)                              (StlDim)
+ */
+
 /* ── Base ─────────────────────────────────────────────── */
 * {
 	font-family: "JetBrainsMono Nerd Font";
-	font-weight: bold;
+	font-weight: normal;
 	font-size: 13px;
 	min-height: 0;
 	border: none;
@@ -13,21 +25,16 @@
 }
 
 window#waybar {
-	background: transparent;
+	background-color: @bar;
+	color: @fg-dim;
+	border-bottom: 1px solid @outline-alt;
 }
 
-window#waybar > box {
-	background-color: @bg;
-	border: 2px solid @primary;
-	border-radius: 14px;
-	padding: 0 4px;
-}
-
-/* ── Tooltips ─────────────────────────────────────────── */
+/* ── Tooltips (NormalFloat + FloatBorder, winborder = single) ─ */
 tooltip {
-	background-color: @bg;
-	border: 2px solid @primary;
-	border-radius: 10px;
+	background-color: @bar;
+	border: 1px solid @outline;
+	border-radius: 0;
 	padding: 0;
 }
 
@@ -48,127 +55,185 @@ tooltip label {
 	padding: 6px 10px;
 }
 
-/* ── Modules (shared) ─────────────────────────────────── */
-#backlight,
-#battery,
-#clock,
-#cpu,
-#memory,
-#mpris,
-#pulseaudio,
-#tray,
-#custom-notification,
-#window {
-	color: @fg;
-	background: transparent;
-	font-size: 14px;
-	margin: 6px 2px;
-	padding: 0 10px;
-	border-radius: 8px;
-	transition: background-color 0.2s ease, color 0.2s ease;
+/* ── [ a ] Mode block (far left — mirrors StlModeNormal) ─ */
+#custom-notification {
+	color: @on-primary;
+	background-color: @primary;
+	font-weight: bold;
+	margin: 0;
+	padding: 0 11px;
+	transition: background-color 0.12s ease, color 0.12s ease;
 }
 
-#backlight:hover,
-#battery:hover,
-#custom-notification:hover,
-#clock:hover,
-#cpu:hover,
-#memory:hover,
-#mpris:hover,
-#pulseaudio:hover,
-#tray:hover {
+#custom-notification:hover {
+	background-color: @blue;
+}
+
+/* flips to StlModeInsert (orange) when notif-status emits class "dnd" */
+#custom-notification.dnd {
+	color: @on-tertiary;
+	background-color: @tertiary;
+}
+
+/* ── [ b ] Workspaces (tinted segment — mirrors StlSeg) ─ */
+#workspaces {
+	margin: 0;
+	padding: 0;
+	background-color: @seg;
+}
+
+#workspaces button {
+	min-width: 0;
+	padding: 0 10px;
+	margin: 0;
+	color: @fg-dim;
+	background-color: transparent;
+	transition: color 0.12s ease, background-color 0.12s ease;
+}
+
+#workspaces button label {
+	padding: 0;
+	margin: 0;
+}
+
+#workspaces button:hover {
+	color: @fg;
 	background-color: @bg-hover;
 }
 
-#backlight:active,
-#battery:active,
-#clock:active,
-#cpu:active,
-#memory:active,
-#mpris:active,
-#pulseaudio:active,
-#custom-notification:active {
-	background-color: @outline-alt;
-}
-
-/* ── Per-module accents ───────────────────────────────── */
-#cpu {
-	color: @primary;
-}
-
-#memory {
-	color: @secondary;
-}
-
-#backlight {
-	color: @tertiary;
-}
-
-#pulseaudio {
-	color: @primary;
-}
-
-#pulseaudio.muted {
-	color: @fg-muted;
-}
-
-#pulseaudio.microphone {
-	color: @secondary;
-}
-
-#pulseaudio.microphone.source-muted {
-	color: @fg-muted;
-}
-
-#custom-notification {
-	color: @tertiary;
-}
-
-#custom-notification.dnd {
-	color: @fg-muted;
-}
-
-#clock {
+#workspaces button.active,
+#workspaces button.focused {
 	color: @fg;
-	background-color: @bg-alt;
+	background-color: @primary-container;
+	font-weight: bold;
 }
 
+#workspaces button.urgent {
+	color: @on-error;
+	background-color: @error;
+	font-weight: bold;
+}
+
+/* ── [ c ] Window title (plain bar — mirrors filename) ── */
+#window {
+	color: @fg-dim;
+	background-color: transparent;
+	padding: 0 12px;
+}
+
+window#waybar.empty #window {
+	padding: 0;
+}
+
+/* ── Center: media on plain bar ───────────────────────── */
 #mpris {
-	color: @accent;
+	color: @fg-dim;
+	background-color: transparent;
+	padding: 0 10px;
+	transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+#mpris:hover {
+	color: @fg;
+	background-color: @bg-hover;
 }
 
 #mpris.paused,
 #mpris.stopped {
-	color: @fg-muted;
+	color: @outline;
 }
 
-/* ── Battery ──────────────────────────────────────────── */
+/* ── [ x ] Right stats on plain bar (enc :: ff :: ft) ─── */
+#cpu,
+#memory,
+#backlight,
+#pulseaudio,
+#tray {
+	color: @fg-dim;
+	background-color: transparent;
+	margin: 0;
+	padding: 0 6px;
+	transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+#cpu:hover,
+#memory:hover,
+#backlight:hover,
+#pulseaudio:hover {
+	color: @fg;
+	background-color: @bg-hover;
+}
+
+#custom-sep {
+	color: @outline;
+	background-color: transparent;
+	padding: 0 1px;
+}
+
+#pulseaudio.muted,
+#pulseaudio.microphone.source-muted {
+	color: @outline;
+}
+
+/* ── [ y ] Battery (tinted segment — mirrors [ 42% ]) ─── */
 #battery {
-	color: @secondary;
+	color: @fg;
+	background-color: @seg;
+	margin: 0;
+	padding: 0 11px;
+	transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+#battery:hover {
+	background-color: @bg-hover;
 }
 
 #battery.charging,
 #battery.plugged {
-	color: @primary;
+	color: @secondary;
+	background-color: @secondary-container;
+	font-weight: bold;
 }
 
 #battery.warning:not(.charging) {
-	color: @warning;
+	color: @on-tertiary;
+	background-color: @tertiary;
+	font-weight: bold;
 }
 
 #battery.critical:not(.charging) {
-	color: @error;
+	color: @on-error;
+	background-color: @error;
+	font-weight: bold;
 	animation: blink 1s steps(2) infinite alternate;
 }
 
 @keyframes blink {
 	to {
-		color: @fg;
-		background-color: @error;
+		color: @error;
+		background-color: @error-container;
 	}
 }
 
-/* ── Tray ─────────────────────────────────────────────── */
+/* ── [ z ] Clock (far right — mirrors [ 5:4 ]) ────────── */
+#clock {
+	color: @on-primary;
+	background-color: @primary;
+	font-weight: bold;
+	margin: 0;
+	padding: 0 11px;
+	transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+#clock:hover {
+	background-color: @blue;
+}
+
+/* ── Tray & context menus (Pmenu / PmenuSel) ──────────── */
+#tray {
+	padding: 0 8px;
+}
+
 #tray > .passive {
 	-gtk-icon-effect: dim;
 }
@@ -178,13 +243,11 @@ tooltip label {
 	background-color: @error;
 }
 
-/* Tray context menu: GTK opens it in its own popup window, so it is not a
-   descendant of #tray. Style the bare `menu` selectors as well. */
 menu,
 #tray menu {
-	background-color: @bg;
-	border: 2px solid @primary;
-	border-radius: 10px;
+	background-color: @bar;
+	border: 1px solid @outline;
+	border-radius: 0;
 	padding: 4px;
 }
 
@@ -200,15 +263,15 @@ menu menuitem,
 	min-height: 22px;
 	padding: 4px 10px;
 	margin: 1px 0;
-	border-radius: 6px;
-	transition: background-color 0.15s ease;
+	border-radius: 0;
+	transition: background-color 0.12s ease;
 }
 
 menu menuitem:hover,
 menu menuitem:selected,
 #tray menu menuitem:hover,
 #tray menu menuitem:selected {
-	background-color: @bg-hover;
+	background-color: @primary-container;
 }
 
 menu menuitem:hover *,
@@ -216,6 +279,7 @@ menu menuitem:selected *,
 #tray menu menuitem:hover *,
 #tray menu menuitem:selected * {
 	color: @primary;
+	font-weight: bold;
 }
 
 menu menuitem:active,
@@ -225,7 +289,7 @@ menu menuitem:active,
 
 menu menuitem:disabled *,
 #tray menu menuitem:disabled * {
-	color: @fg-muted;
+	color: @outline;
 }
 
 menu separator,
@@ -237,26 +301,6 @@ menu separator,
 
 menu arrow,
 #tray menu arrow {
-	color: @fg-muted;
+	color: @outline;
 	min-width: 12px;
-}
-
-/* ── Group end-caps (spacers) ─────────────────────────── */
-#custom-l_end,
-#custom-r_end,
-#custom-padd {
-	color: @fg;
-	background: transparent;
-	margin: 6px 0;
-	padding: 0;
-}
-
-#custom-l_end {
-	border-radius: 8px 0 0 8px;
-	margin-left: 8px;
-}
-
-#custom-r_end {
-	border-radius: 0 8px 8px 0;
-	margin-right: 8px;
 }
