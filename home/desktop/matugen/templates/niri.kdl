@@ -2,7 +2,7 @@ layout {
     focus-ring {
         active-color "{{colors.primary.default.hex}}"
         inactive-color "{{colors.outline_variant.default.hex}}"
-        urgent-color "{{colors.red.default.hex}}"
+        urgent-color "{{colors.error.default.hex}}"
     }
 
     insert-hint {

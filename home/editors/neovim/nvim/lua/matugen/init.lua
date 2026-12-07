@@ -46,7 +46,7 @@ local palette = {
   purple = "#888ca6",
 }
 
-local ok, generated = pcall(dofile, vim.fn.stdpath("cache") .. "/matugen/nvim.lua")
+local ok, generated = pcall(dofile, (vim.env.XDG_CACHE_HOME or (vim.env.HOME .. "/.cache")) .. "/matugen/nvim.lua")
 if ok and type(generated) == "table" then
   palette = vim.tbl_extend("force", palette, generated)
 end

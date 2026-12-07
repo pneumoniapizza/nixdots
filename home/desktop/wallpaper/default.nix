@@ -20,7 +20,7 @@
   # `wallpaper-picker --restore` re-applies the last pick at login.
   wallpaper-picker = pkgs.writeShellApplication {
     name = "wallpaper-picker";
-    runtimeInputs = [pkgs.fuzzel pkgs.findutils pkgs.coreutils pkgs.gnused pkgs.matugen wall-backdrop];
+    runtimeInputs = [pkgs.fuzzel pkgs.findutils pkgs.coreutils pkgs.gnused pkgs.matugen pkgs.libnotify wall-backdrop];
     text = ''
       dir="''${WALLPAPER_DIR:-$HOME/Pictures/wallpapers}"
       state="''${XDG_STATE_HOME:-$HOME/.local/state}/wallpaper"
@@ -51,7 +51,11 @@
 
       awww img --transition-type fade --transition-duration 1 "$img"
       wall-backdrop "$img"
-      exec matugen image "$img" -m dark -t scheme-tonal-spot
+      # colors for every app; --source-color-index skips matugen's interactive prompt
+      log="''${XDG_CACHE_HOME:-$HOME/.cache}/wallpaper-picker.log"
+      if ! matugen image "$img" -m dark -t scheme-tonal-spot --source-color-index 0 >"$log" 2>&1; then
+        notify-send -u critical "matugen failed" "$(tail -n 5 "$log")"
+      fi
     '';
   };
 in {

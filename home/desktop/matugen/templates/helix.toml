@@ -12,8 +12,8 @@
 "ui.statusline" = { fg = "{{colors.on_surface_variant.default.hex}}", bg = "{{colors.surface_container.default.hex}}" }
 "ui.statusline.inactive" = { fg = "{{colors.outline.default.hex}}", bg = "{{colors.surface_container.default.hex}}" }
 "ui.statusline.normal" = { fg = "{{colors.on_primary.default.hex}}", bg = "{{colors.primary.default.hex}}", modifiers = ["bold"] }
-"ui.statusline.insert" = { fg = "{{colors.surface.default.hex}}", bg = "{{colors.orange.default.hex}}", modifiers = ["bold"] }
-"ui.statusline.select" = { fg = "{{colors.surface.default.hex}}", bg = "{{colors.green.default.hex}}", modifiers = ["bold"] }
+"ui.statusline.insert" = { fg = "{{colors.surface.default.hex}}", bg = "{{colors.tertiary.default.hex}}", modifiers = ["bold"] }
+"ui.statusline.select" = { fg = "{{colors.surface.default.hex}}", bg = "{{colors.secondary.default.hex}}", modifiers = ["bold"] }
 "ui.popup" = { fg = "{{colors.on_surface.default.hex}}", bg = "{{colors.surface_container.default.hex}}" }
 "ui.window" = { fg = "{{colors.outline_variant.default.hex}}" }
 "ui.help" = { fg = "{{colors.on_surface.default.hex}}", bg = "{{colors.surface_container.default.hex}}" }
@@ -24,32 +24,32 @@
 "ui.virtual.inlay-hint" = "{{colors.outline.default.hex}}"
 
 comment = { fg = "{{colors.outline.default.hex}}", modifiers = ["italic"] }
-keyword = "{{colors.magenta.default.hex}}"
+keyword = "{{colors.primary_fixed_dim.default.hex}}"
 operator = "{{colors.on_surface_variant.default.hex}}"
 punctuation = "{{colors.on_surface_variant.default.hex}}"
-string = "{{colors.green.default.hex}}"
-"string.regexp" = "{{colors.orange.default.hex}}"
-constant = "{{colors.orange.default.hex}}"
-"constant.numeric" = "{{colors.yellow.default.hex}}"
-type = "{{colors.yellow.default.hex}}"
-function = "{{colors.blue.default.hex}}"
-"function.macro" = "{{colors.cyan.default.hex}}"
+string = "{{colors.secondary.default.hex}}"
+"string.regexp" = "{{colors.tertiary.default.hex}}"
+constant = "{{colors.tertiary.default.hex}}"
+"constant.numeric" = "{{colors.tertiary_fixed_dim.default.hex}}"
+type = "{{colors.tertiary_fixed_dim.default.hex}}"
+function = "{{colors.primary.default.hex}}"
+"function.macro" = "{{colors.secondary_fixed_dim.default.hex}}"
 variable = "{{colors.on_surface.default.hex}}"
-"variable.builtin" = "{{colors.orange.default.hex}}"
-namespace = "{{colors.cyan.default.hex}}"
-attribute = "{{colors.cyan.default.hex}}"
-tag = "{{colors.blue.default.hex}}"
-constructor = "{{colors.yellow.default.hex}}"
+"variable.builtin" = "{{colors.tertiary.default.hex}}"
+namespace = "{{colors.secondary_fixed_dim.default.hex}}"
+attribute = "{{colors.secondary_fixed_dim.default.hex}}"
+tag = "{{colors.primary.default.hex}}"
+constructor = "{{colors.tertiary_fixed_dim.default.hex}}"
 
 "markup.heading" = { fg = "{{colors.primary.default.hex}}", modifiers = ["bold"] }
-"markup.link.url" = { fg = "{{colors.cyan.default.hex}}", modifiers = ["underlined"] }
-"markup.raw" = "{{colors.green.default.hex}}"
+"markup.link.url" = { fg = "{{colors.secondary_fixed_dim.default.hex}}", modifiers = ["underlined"] }
+"markup.raw" = "{{colors.secondary.default.hex}}"
 
-"diff.plus" = "{{colors.green.default.hex}}"
-"diff.minus" = "{{colors.red.default.hex}}"
-"diff.delta" = "{{colors.yellow.default.hex}}"
+"diff.plus" = "{{colors.secondary.default.hex}}"
+"diff.minus" = "{{colors.error.default.hex}}"
+"diff.delta" = "{{colors.tertiary_fixed_dim.default.hex}}"
 
-error = "{{colors.red.default.hex}}"
-warning = "{{colors.yellow.default.hex}}"
-info = "{{colors.blue.default.hex}}"
-hint = "{{colors.cyan.default.hex}}"
+error = "{{colors.error.default.hex}}"
+warning = "{{colors.tertiary_fixed_dim.default.hex}}"
+info = "{{colors.primary.default.hex}}"
+hint = "{{colors.secondary_fixed_dim.default.hex}}"

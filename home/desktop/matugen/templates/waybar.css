@@ -22,10 +22,10 @@
 @define-color on_surface_variant {{colors.on_surface_variant.default.hex}};
 @define-color outline {{colors.outline.default.hex}};
 @define-color outline_variant {{colors.outline_variant.default.hex}};
-@define-color red {{colors.red.default.hex}};
-@define-color orange {{colors.orange.default.hex}};
-@define-color yellow {{colors.yellow.default.hex}};
-@define-color green {{colors.green.default.hex}};
-@define-color cyan {{colors.cyan.default.hex}};
-@define-color blue {{colors.blue.default.hex}};
-@define-color magenta {{colors.magenta.default.hex}};
+@define-color red {{colors.error.default.hex}};
+@define-color orange {{colors.tertiary.default.hex}};
+@define-color yellow {{colors.tertiary_fixed_dim.default.hex}};
+@define-color green {{colors.secondary.default.hex}};
+@define-color cyan {{colors.secondary_fixed_dim.default.hex}};
+@define-color blue {{colors.primary.default.hex}};
+@define-color magenta {{colors.primary_fixed_dim.default.hex}};
