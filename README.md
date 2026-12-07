@@ -17,7 +17,7 @@ My NixOS + Home Manager config, as a flake.
 | OSD / lock | swayosd, swaylock + swayidle |
 | Colors | pastel, generated from the wallpaper by matugen (`home/desktop/matugen`) |
 | Font | Maple Mono NF (`home/fonts`) |
-| Terminal | foot (server + `footclient`), kitty as backup |
+| Terminal | kitty |
 | Shell/CLI | fish, starship, atuin, fzf, zoxide, yazi, tmux |
 | Editor | Neovim (`vim.pack`, config symlinked live from this repo) |
 | VCS | git, jujutsu |

@@ -56,16 +56,6 @@ input_path  = "~/.config/matugen/templates/qt.conf"
 output_path = "~/.config/qt6ct/colors/matugen.conf"
 
 # ── terminal ──────────────────────────────────────────────────
-[templates.foot]
-input_path  = "~/.config/matugen/templates/foot.ini"
-output_path = "~/.config/foot/colors.ini"
-
-# live recolor of every open terminal (foot has no config reload)
-[templates.osc]
-input_path  = "~/.config/matugen/templates/osc"
-output_path = "~/.cache/matugen/osc"
-post_hook   = "sh -c 'for t in /dev/pts/[0-9]*; do [ -w \"$t\" ] && cat ~/.cache/matugen/osc > \"$t\"; done; true'"
-
 [templates.kitty]
 input_path  = "~/.config/matugen/templates/kitty.conf"
 output_path = "~/.config/kitty/colors.conf"

@@ -83,11 +83,6 @@ window-rule {
 }
 
 window-rule {
-    match app-id="^footclient$"
-    default-column-width { proportion 0.75; }
-}
-
-window-rule {
     match app-id=r#"firefox$"# title="^Picture-in-Picture$"
     open-floating true
 }
@@ -111,11 +106,10 @@ spawn-at-startup "dunst"
 spawn-at-startup "swayosd-server"
 spawn-at-startup "batsignal" "-w" "30" "-c" "15"
 spawn-sh-at-startup "swayidle -w before-sleep lock lock lock"
-spawn-at-startup "foot" "--server"
 spawn-at-startup "wl-paste" "--watch" "cliphist" "store"
 
 binds {
-    Mod+Return hotkey-overlay-title="Open a Terminal: foot" { spawn "footclient"; }
+    Mod+Return hotkey-overlay-title="Open a Terminal: kitty" { spawn "kitty"; }
     Mod+R hotkey-overlay-title="Run an Application: fuzzel" { spawn "fuzzel"; }
     Mod+W hotkey-overlay-title="Pick a Wallpaper" { spawn "wallpaper-picker"; }
     Mod+V hotkey-overlay-title="Clipboard History" { spawn "clipboard-menu"; }

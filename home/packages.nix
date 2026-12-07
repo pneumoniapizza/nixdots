@@ -5,7 +5,6 @@
 }: {
   home.packages = with pkgs; [
     spotify
-    pear-desktop
     vesktop
     equibop
     brave-origin

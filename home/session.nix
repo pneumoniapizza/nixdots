@@ -1,7 +1,6 @@
 {...}: {
   home.sessionVariables = {
-    # EDITOR = "emacsclient -t -a 'emacs'";
-    TERMINAL = "footclient";
+    TERMINAL = "kitty";
   };
   services.udiskie = {
     enable = true;

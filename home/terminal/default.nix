@@ -4,7 +4,6 @@
     ./yazi
     ./fish
     ./starship
-    ./foot
     ./tmux
   ];
 

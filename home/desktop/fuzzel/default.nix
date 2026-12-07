@@ -75,8 +75,7 @@ in {
     settings = {
       main = {
         font = "Maple Mono NF:size=13";
-        # foot server + client: "Terminal=true" desktop entries open in a footclient window
-        terminal = "footclient";
+        terminal = "kitty";
         icon-theme = "Papirus-Dark";
         prompt = "\"> \"";
         width = 40;
