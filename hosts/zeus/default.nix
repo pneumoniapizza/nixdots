@@ -3,7 +3,6 @@
     ./hardware-configuration.nix
 
     ../../modules/boot.nix
-    ../../modules/browser-policies.nix
     ../../modules/bluetooth.nix
     ../../modules/desktop.nix
     ../../modules/gaming.nix

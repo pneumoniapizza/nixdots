@@ -13,5 +13,4 @@
   };
 in {
   home.packages = [lock];
-  xdg.configFile."swaylock/config".source = ./swaylock-config;
 }

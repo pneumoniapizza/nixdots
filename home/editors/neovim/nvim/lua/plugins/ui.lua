@@ -109,7 +109,7 @@ require("snacks").setup({
 
 -- which-key (leader groups mirror the old emacs layout)
 local wk = require("which-key")
-wk.setup({ preset = "helix", delay = 300, icons = { mappings = false }, win = { border = "single" } })
+wk.setup({ preset = "helix", delay = 300, icons = { mappings = false }, win = { border = "rounded" } })
 wk.add({
   { "<leader>b", group = "buffer" },
   { "<leader>w", group = "window" },
@@ -170,6 +170,6 @@ Snacks.toggle({
   get = function() return vim.g.transparent == true end,
   set = function(on)
     vim.g.transparent = on
-    vim.cmd.colorscheme("gotham")
+    vim.cmd.colorscheme("matugen")
   end,
 }):map("<leader>ot")

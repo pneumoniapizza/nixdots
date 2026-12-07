@@ -20,15 +20,13 @@ gap_size = 12
 padding = 16
 horizontal_padding = 20
 frame_width = 2
-corner_radius = 0
-progress_bar_corner_radius = 0
-icon_corner_radius = 0
-frame_color = "#0a3749"
-separator_color = frame
-highlight = "#33859e"
+corner_radius = 16
+progress_bar_corner_radius = 16
+icon_corner_radius = 16
+# colors: ~/.config/dunst/dunstrc.d/colors.conf (matugen)
 
 # --- text & icons ---
-font = JetBrainsMono Nerd Font 10
+font = Maple Mono NF 10
 markup = full
 format = "<b>%s</b>\n%b"
 alignment = left
@@ -43,17 +41,10 @@ icon_theme = "Papirus-Dark"
 enable_recursive_icon_lookup = true
 
 [urgency_low]
-background = "#0a0f14"
-foreground = "#99d1ce"
 timeout = 3
 
 [urgency_normal]
-background = "#0a0f14"
-foreground = "#99d1ce"
 timeout = 5
 
 [urgency_critical]
-background = "#42191a"
-foreground = "#c33027"
-frame_color = "#c33027"
 timeout = 0

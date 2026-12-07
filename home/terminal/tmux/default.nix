@@ -26,7 +26,6 @@
         plugin = tmux-floax; # prefix+p
         extraConfig = ''
           set -g @floax-bind 'p'
-          set -g @floax-border-color '#33859e'
           set -g @floax-width '80%'
           set -g @floax-height '80%'
         '';
@@ -52,29 +51,16 @@
       setw -g pane-base-index 1
       set -g renumber-windows on
 
-      # sharp look
+      # soft look
       set -g status on
       set -g status-position top
       set -g status-justify left
       set -g status-left-length 80
       set -g status-right-length 100
       set -g window-status-separator ""
-      set -g pane-border-lines single
-      set -g popup-border-lines single
-      set -g menu-border-lines single
-
-      # gotham palette used by the statusline below
-      set -g @c_primary "#33859e"
-      set -g @c_on_primary "#0a0f14"
-      set -g @c_secondary "#26a98b"
-      set -g @c_on_secondary "#0a0f14"
-      set -g @c_tertiary "#d26937"
-      set -g @c_on_tertiary "#0a0f14"
-      set -g @c_bar "#11151c"
-      set -g @c_seg "#132932"
-      set -g @c_fg "#99d1ce"
-      set -g @c_dim "#599cab"
-      set -g @c_outline "#3e7786"
+      set -g pane-border-lines heavy
+      set -g popup-border-lines rounded
+      set -g menu-border-lines rounded
 
       # same flat, icon-free layout as the nvim statusline (core/statusline.lua):
       #   [ MODE ] windows ........ host :: command [ time ][ date ]
@@ -83,7 +69,7 @@
       set -g @m_fg "#{?client_prefix,#{@c_on_tertiary},#{?pane_in_mode,#{@c_on_secondary},#{@c_on_primary}}}"
       set -g @m_label "#{?client_prefix, PREFIX ,#{?pane_in_mode, COPY , #S }}"
 
-      set -g status-left "#[bg=#{E:@m_bg},fg=#{E:@m_fg},bold]#{E:@m_label}#[bg=#{@c_bar},fg=#{@c_dim},nobold] "
+      set -g status-left "#[fg=#{E:@m_bg},bg=#{@c_bar}]\ue0b6#[bg=#{E:@m_bg},fg=#{E:@m_fg},bold]#{E:@m_label}#[fg=#{E:@m_bg},bg=#{@c_bar},nobold]\ue0b4 "
       set -g status-right "#[bg=#{@c_bar},fg=#{@c_dim}]#h :: #{pane_current_command} #[bg=#{@c_seg},fg=#{@c_fg}] %H:%M #[bg=#{E:@m_bg},fg=#{E:@m_fg},bold] %d %b "
 
       # windows sit flat on the bar, the current one is bold in the mode color
@@ -118,25 +104,8 @@
       bind -T copy-mode-vi C-l select-pane -R
       bind C-l send-keys C-l        # prefix+Ctrl+l = clear screen
 
-      # gotham
-      set -g status-style "bg=#11151c,fg=#599cab"
-      set -g window-status-style "fg=#599cab,bg=#11151c"
-      set -g window-status-current-style "bg=#11151c,none"
-      set -g window-status-activity-style "fg=#d26937,bg=#11151c"
-      set -g window-status-bell-style "fg=#c33027,bg=#11151c,bold"
-      set -g pane-border-style "fg=#0a3749"
-      set -g pane-active-border-style "fg=#33859e"
-      set -g display-panes-colour "#26a98b"
-      set -g display-panes-active-colour "#33859e"
-      set -g message-style "bg=#091f2e,fg=#99d1ce"
-      set -g message-command-style "bg=#091f2e,fg=#33859e"
-      set -g mode-style "bg=#16323d,fg=#33859e"
-      set -g clock-mode-colour "#33859e"
-      set -g menu-style "bg=#091f2e,fg=#99d1ce"
-      set -g menu-selected-style "bg=#33859e,fg=#0a0f14"
-      set -g menu-border-style "fg=#0a3749"
-      set -g popup-style "bg=#11151c"
-      set -g popup-border-style "fg=#0a3749"
+      # colors come from matugen (generated file, -q = ignore if missing)
+      source-file -q ~/.config/tmux/colors.conf
     '';
   };
 }

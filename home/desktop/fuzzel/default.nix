@@ -74,7 +74,7 @@ in {
     enable = true;
     settings = {
       main = {
-        font = "JetBrainsMono Nerd Font:size=13";
+        font = "Maple Mono NF:size=13";
         # foot server + client: "Terminal=true" desktop entries open in a footclient window
         terminal = "footclient";
         icon-theme = "Papirus-Dark";
@@ -85,19 +85,11 @@ in {
         vertical-pad = 24;
         inner-pad = 12;
         layer = "overlay";
-      };
-      colors = {
-        background = "0a0f14ff";
-        text = "99d1ceff";
-        match = "33859eff";
-        selection = "16323dff";
-        selection-text = "33859eff";
-        selection-match = "33859eff";
-        border = "33859eff";
+        include = "~/.config/fuzzel/colors.ini";
       };
       border = {
-        width = 0;
-        radius = 0;
+        width = 2;
+        radius = 20;
       };
     };
   };

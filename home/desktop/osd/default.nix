@@ -16,5 +16,4 @@
   };
 in {
   home.packages = [pkgs.swayosd brightness];
-  xdg.configFile."swayosd/style.css".source = ./style.css;
 }

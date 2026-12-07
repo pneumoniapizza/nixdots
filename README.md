@@ -15,7 +15,8 @@ My NixOS + Home Manager config, as a flake.
 | Launcher | fuzzel (app launcher, clipboard, power menu, wallpaper picker) |
 | Notifications | dunst |
 | OSD / lock | swayosd, swaylock + swayidle |
-| Colors | Gotham everywhere; palette lives in `home/theme/palette.nix`, apps carry static copies |
+| Colors | pastel, generated from the wallpaper by matugen (`home/desktop/matugen`) |
+| Font | Maple Mono NF (`home/fonts`) |
 | Terminal | foot (server + `footclient`), kitty as backup |
 | Shell/CLI | fish, starship, atuin, fzf, zoxide, yazi, tmux |
 | Editor | Neovim (`vim.pack`, config symlinked live from this repo) |
@@ -28,11 +29,20 @@ flake.nix        inputs + nixosConfigurations.zeus + homeConfigurations.daksh
 hosts/zeus/      machine config and hardware-configuration.nix
 modules/         NixOS modules (boot, graphics, gaming, services, ...)
 home/            Home Manager config
-  desktop/       niri, waybar, fuzzel, dunst, swayosd, swaylock, GTK/Qt, browsers (firefox, librewolf, brave theme), wallpaper
+  desktop/       niri, waybar, fuzzel, dunst, swayosd, swaylock, GTK/Qt, matugen (config.toml + templates), browsers (stock, no custom CSS), wallpaper
   editors/       neovim (active), emacs, helix (disabled)
   terminal/      fish, foot, kitty, tmux, yazi
 assets/          screenshots
 ```
+
+## Colors
+
+```sh
+matugen image ~/Pictures/wallpapers/x.png -m dark -t scheme-tonal-spot
+```
+
+`Mod+W` (wallpaper-picker) runs this for you. Edit `home/desktop/matugen/templates/*`
+to change what an app gets.
 
 ## Usage
 

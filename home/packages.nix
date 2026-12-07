@@ -9,6 +9,7 @@
     vesktop
     equibop
     brave-origin
+    firefox
     qbittorrent
     mpv
     ani-cli

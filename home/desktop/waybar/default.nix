@@ -27,6 +27,5 @@ in {
   xdg.configFile = {
     "waybar/config.jsonc".source = config.lib.file.mkOutOfStoreSymlink "${waybarDir}/config.jsonc";
     "waybar/style.css".source = config.lib.file.mkOutOfStoreSymlink "${waybarDir}/style.css";
-    "waybar/colors.css".source = config.lib.file.mkOutOfStoreSymlink "${waybarDir}/colors.css";
   };
 }

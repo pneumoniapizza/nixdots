@@ -1,0 +1,103 @@
+# matugen: one wallpaper in, every app recolored.
+#   matugen image ~/Pictures/wallpapers/x.png -m dark -t scheme-tonal-spot
+# (wallpaper-picker does exactly that when you pick a wallpaper)
+
+[config]
+
+# pastel terminal / accent hues, matugen shifts them toward the wallpaper
+[config.custom_colors]
+red     = "#f38ba8"
+orange  = "#fab387"
+yellow  = "#f9e2af"
+green   = "#a6e3a1"
+cyan    = "#94e2d5"
+blue    = "#89b4fa"
+magenta = "#cba6f7"
+
+# ── desktop ───────────────────────────────────────────────────
+[templates.niri]
+input_path  = "~/.config/matugen/templates/niri.kdl"
+output_path = "~/.config/niri/colors.kdl"
+
+[templates.waybar]
+input_path  = "~/.config/matugen/templates/waybar.css"
+output_path = "~/.config/waybar/colors.css"
+
+[templates.fuzzel]
+input_path  = "~/.config/matugen/templates/fuzzel.ini"
+output_path = "~/.config/fuzzel/colors.ini"
+
+[templates.dunst]
+input_path  = "~/.config/matugen/templates/dunst.conf"
+output_path = "~/.config/dunst/dunstrc.d/colors.conf"
+post_hook   = "dunstctl reload || true"
+
+[templates.swaylock]
+input_path  = "~/.config/matugen/templates/swaylock"
+output_path = "~/.config/swaylock/config"
+
+[templates.swayosd]
+input_path  = "~/.config/matugen/templates/swayosd.css"
+output_path = "~/.config/swayosd/style.css"
+
+[templates.swayimg]
+input_path  = "~/.config/matugen/templates/swayimg.lua"
+output_path = "~/.config/swayimg/init.lua"
+
+[templates.zathura]
+input_path  = "~/.config/matugen/templates/zathura"
+output_path = "~/.config/zathura/colors"
+
+# ── gtk / qt ──────────────────────────────────────────────────
+[templates.gtk3]
+input_path  = "~/.config/matugen/templates/gtk.css"
+output_path = "~/.config/gtk-3.0/colors.css"
+
+[templates.gtk4]
+input_path  = "~/.config/matugen/templates/gtk.css"
+output_path = "~/.config/gtk-4.0/colors.css"
+
+[templates.qt5ct]
+input_path  = "~/.config/matugen/templates/qt.conf"
+output_path = "~/.config/qt5ct/colors/matugen.conf"
+
+[templates.qt6ct]
+input_path  = "~/.config/matugen/templates/qt.conf"
+output_path = "~/.config/qt6ct/colors/matugen.conf"
+
+# ── terminal ──────────────────────────────────────────────────
+[templates.foot]
+input_path  = "~/.config/matugen/templates/foot.ini"
+output_path = "~/.config/foot/colors.ini"
+
+[templates.kitty]
+input_path  = "~/.config/matugen/templates/kitty.conf"
+output_path = "~/.config/kitty/colors.conf"
+post_hook   = "pkill -USR1 kitty || true"
+
+[templates.tmux]
+input_path  = "~/.config/matugen/templates/tmux.conf"
+output_path = "~/.config/tmux/colors.conf"
+post_hook   = "tmux source-file ~/.config/tmux/colors.conf 2>/dev/null || true"
+
+[templates.yazi]
+input_path  = "~/.config/matugen/templates/yazi.toml"
+output_path = "~/.config/yazi/theme.toml"
+
+# ── editors ───────────────────────────────────────────────────
+[templates.nvim]
+input_path  = "~/.config/matugen/templates/nvim.lua"
+output_path = "~/.cache/matugen/nvim.lua"
+
+[templates.helix]
+input_path  = "~/.config/matugen/templates/helix.toml"
+output_path = "~/.config/helix/themes/matugen.toml"
+
+# ── discord ───────────────────────────────────────────────────
+[templates.vesktop]
+input_path  = "~/.config/matugen/templates/discord.css"
+output_path = "~/.config/vesktop/settings/quickCss.css"
+
+[templates.equibop]
+input_path  = "~/.config/matugen/templates/discord.css"
+output_path = "~/.config/equibop/settings/quickCss.css"

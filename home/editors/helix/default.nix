@@ -1,6 +1,4 @@
-{pkgs, ...}: let
-  p = import ../../theme/palette.nix;
-in {
+{pkgs, ...}: {
   home.packages = with pkgs; [
     clang-tools # clangd + clang-format: C / C++
     rust-analyzer
@@ -23,81 +21,9 @@ in {
   programs.helix = {
     enable = true;
 
-    themes.gotham = {
-      "ui.background" = {bg = p.bg;};
-      "ui.text" = p.fg;
-      "ui.text.focus" = {fg = p.fg; bg = p.surface;};
-      "ui.cursor" = {fg = p.bg; bg = p.fgDim;};
-      "ui.cursor.primary" = {fg = p.bg; bg = p.fg;};
-      "ui.cursor.match" = {fg = p.cyan; modifiers = ["bold" "underlined"];};
-      "ui.selection" = {bg = p.border;};
-      "ui.cursorline.primary" = {bg = p.bgAlt;};
-      "ui.linenr" = {fg = p.muted;};
-      "ui.linenr.selected" = {fg = p.cyan; modifiers = ["bold"];};
-      "ui.statusline" = {fg = p.fgDim; bg = p.bgAlt;};
-      "ui.statusline.inactive" = {fg = p.muted; bg = p.bgAlt;};
-      "ui.statusline.normal" = {fg = p.bg; bg = p.cyan; modifiers = ["bold"];};
-      "ui.statusline.insert" = {fg = p.bg; bg = p.orange; modifiers = ["bold"];};
-      "ui.statusline.select" = {fg = p.bg; bg = p.green; modifiers = ["bold"];};
-      "ui.popup" = {fg = p.fg; bg = p.bgAlt;};
-      "ui.window" = {fg = p.border;};
-      "ui.help" = {fg = p.fg; bg = p.bgAlt;};
-      "ui.menu" = {fg = p.fgDim; bg = p.bgAlt;};
-      "ui.menu.selected" = {fg = p.fg; bg = p.primaryContainer;};
-      "ui.virtual.whitespace" = {fg = p.border;};
-      "ui.virtual.ruler" = {bg = p.bgAlt;};
-      "ui.virtual.inlay-hint" = {fg = p.muted;};
-      "ui.virtual.indent-guide" = {fg = p.border;};
-
-      comment = {fg = p.outline; modifiers = ["italic"];};
-      keyword = p.magenta;
-      "keyword.control" = p.magenta;
-      "keyword.directive" = p.orange;
-      operator = p.fgDim;
-      punctuation = p.fgDim;
-      string = p.green;
-      "string.regexp" = p.orange;
-      "string.special" = p.cyan;
-      constant = p.orange;
-      "constant.numeric" = p.yellow;
-      "constant.builtin" = p.orange;
-      "constant.character.escape" = p.cyan;
-      type = p.yellow;
-      "type.builtin" = p.yellow;
-      function = p.blue;
-      "function.macro" = p.cyan;
-      variable = p.fg;
-      "variable.builtin" = p.orange;
-      "variable.parameter" = p.fg;
-      namespace = p.cyan;
-      attribute = p.cyan;
-      tag = p.blue;
-      label = p.cyan;
-      constructor = p.yellow;
-
-      "markup.heading" = {fg = p.cyan; modifiers = ["bold"];};
-      "markup.bold" = {modifiers = ["bold"];};
-      "markup.italic" = {modifiers = ["italic"];};
-      "markup.link.url" = {fg = p.cyan; modifiers = ["underlined"];};
-      "markup.link.text" = p.blue;
-      "markup.raw" = p.green;
-      "markup.quote" = p.outline;
-
-      "diff.plus" = p.green;
-      "diff.minus" = p.red;
-      "diff.delta" = p.yellow;
-
-      error = p.red;
-      warning = p.yellow;
-      info = p.blue;
-      hint = p.cyan;
-      "diagnostic.error" = {underline = {style = "curl"; color = p.red;};};
-      "diagnostic.warning" = {underline = {style = "curl"; color = p.yellow;};};
-      "diagnostic.info" = {underline = {style = "curl"; color = p.blue;};};
-      "diagnostic.hint" = {underline = {style = "curl"; color = p.cyan;};};
-    };
+    # theme "matugen" is generated into ~/.config/helix/themes/matugen.toml
     settings = {
-      theme = "gotham";
+      theme = "matugen";
       editor = {
         true-color = true;
         color-modes = true;

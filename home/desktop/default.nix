@@ -22,18 +22,17 @@
 
   imports = [
     ./gtk
+    ./matugen
 
     ./niri
     ./fuzzel
     ./dunst
-    ./discord
     ./waybar
     ./osd
     ./lock
     ./zathura
     # ./qutebrowser
     ./librewolf
-    ./browsers
     ./swayimg
     ./mimeapps
     ./wallpaper

@@ -1,7 +1,8 @@
--- Gotham for neovim: one static palette, every highlight group is built from it.
+-- matugen colorscheme: the palette is generated into ~/.cache/matugen/nvim.lua
+-- (run `matugen image ...`); the table below is only the fallback until then.
 local M = {}
 
--- gotham, expressed as material-style roles
+-- material-style roles (fallback values)
 local palette = {
   primary = "#33859e",
   on_primary = "#0a0f14",
@@ -35,7 +36,7 @@ local palette = {
   surface_container_high = "#091f2e",
   surface_container_highest = "#0a3749",
 
-  -- raw gotham hues, used where the three material accents aren't enough
+  -- raw hues, used where the three material accents aren't enough
   red = "#c33027",
   orange = "#d26937",
   yellow = "#edb443",
@@ -44,6 +45,11 @@ local palette = {
   blue = "#3b8eab",
   purple = "#888ca6",
 }
+
+local ok, generated = pcall(dofile, vim.fn.stdpath("cache") .. "/matugen/nvim.lua")
+if ok and type(generated) == "table" then
+  palette = vim.tbl_extend("force", palette, generated)
+end
 
 local function rgb(hex)
   return tonumber(hex:sub(2, 3), 16), tonumber(hex:sub(4, 5), 16), tonumber(hex:sub(6, 7), 16)
@@ -278,11 +284,11 @@ function M.apply()
     vim.g["terminal_color_" .. (i + 7)] = mix(col, c.on_surface, 0.25)
   end
 
-  vim.g.colors_name = "gotham"
+  vim.g.colors_name = "matugen"
 end
 
 function M.setup()
-  vim.cmd.colorscheme("gotham")
+  vim.cmd.colorscheme("matugen")
 end
 
 return M

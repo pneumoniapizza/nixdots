@@ -24,10 +24,6 @@ in {
     profiles.default = {
       isDefault = true;
 
-      # gotham colors first, then the minimal-ui rules on top
-      userChrome = builtins.readFile ../browsers/gotham-chrome.css + builtins.readFile ./userChrome.css;
-      userContent = builtins.readFile ../browsers/gotham-content.css;
-
       search = {
         force = true;
         default = "ddg";
@@ -53,16 +49,6 @@ in {
       # librewolf already ships hardened (RFP, no telemetry, uBO-friendly, ...);
       # these only add the minimal UI + qutebrowser-style "forget everything"
       settings = {
-        "toolkit.legacyUserProfileCustomizations.stylesheets" = true;
-
-        # gotham: dark base theme, page canvas in bg color
-        "extensions.activeThemeID" = "firefox-compact-dark@mozilla.org";
-        "browser.theme.toolbar-theme" = 0;
-        "browser.theme.content-theme" = 0;
-        "browser.display.background_color" = "#0a0f14";
-        "browser.display.background_color.dark" = "#0a0f14";
-        "browser.display.foreground_color" = "#99d1ce";
-
         # minimal ui
         "browser.startup.homepage" = "about:blank";
         "browser.newtabpage.enabled" = false;
