@@ -24,8 +24,8 @@ layout {
     }
     shadow {
         on
-        softness 20
-        spread 2
+        softness 5
+        spread 5
         offset x=0 y=0
     }
     insert-hint {
@@ -96,7 +96,7 @@ window-rule {
 }
 
 cursor {
-    xcursor-theme "Bibata-Original-Classic"
+    xcursor-theme "Bibata-Modern-Classic"
     xcursor-size 20
 }
 
