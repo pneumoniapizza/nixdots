@@ -79,6 +79,26 @@
         "type": "github"
       }
     },
+    "island": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1793880365,
+        "narHash": "sha256-F9xBvzd41J4Lq4OYmDsh0mw3ERF97vd98y0sVJ4hG0Y=",
+        "owner": "pneumoniapizza",
+        "repo": "island",
+        "rev": "18e8c0bda589b0a5a0e695af40802f6529b52b10",
+        "type": "github"
+      },
+      "original": {
+        "owner": "pneumoniapizza",
+        "repo": "island",
+        "type": "github"
+      }
+    },
     "nix-gaming": {
       "inputs": {
         "flake-compat": "flake-compat",
@@ -136,29 +156,9 @@
     "root": {
       "inputs": {
         "home-manager": "home-manager",
+        "island": "island",
         "nix-gaming": "nix-gaming",
-        "nixpkgs": "nixpkgs",
-        "vivy": "vivy"
-      }
-    },
-    "vivy": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1786467040,
-        "narHash": "sha256-3vPbGdzzY7PcrTIbooLG/CX3jfc+/Td8JVXQ4ghECco=",
-        "owner": "pneumoniapizza",
-        "repo": "vivy",
-        "rev": "823d89749732b89cffaccd251c29397985bae6b5",
-        "type": "github"
-      },
-      "original": {
-        "owner": "pneumoniapizza",
-        "repo": "vivy",
-        "type": "github"
+        "nixpkgs": "nixpkgs"
       }
     }
   },

@@ -101,38 +101,34 @@ cursor {
 }
 
 spawn-sh-at-startup "awww-daemon"
-spawn-at-startup "waybar"
-spawn-at-startup "dunst"
-spawn-at-startup "swayosd-server"
-spawn-at-startup "batsignal" "-w" "30" "-c" "15"
-spawn-sh-at-startup "swayidle -w before-sleep lock lock lock"
-spawn-at-startup "wl-paste" "--watch" "cliphist" "store"
+spawn-sh-at-startup "island"
+// spawn-at-startup "dunst"
+// spawn-at-startup "swayosd-server"
+// spawn-at-startup "batsignal" "-w" "30" "-c" "15"
+// spawn-sh-at-startup "swayidle -w before-sleep lock lock lock"
 
 binds {
     Mod+Return hotkey-overlay-title="Open a Terminal: kitty" { spawn "kitty"; }
-    Mod+R hotkey-overlay-title="Run an Application: fuzzel" { spawn "fuzzel"; }
-    Mod+W hotkey-overlay-title="Pick a Wallpaper" { spawn "wallpaper-picker"; }
-    Mod+V hotkey-overlay-title="Clipboard History" { spawn "clipboard-menu"; }
-    Mod+BackSpace hotkey-overlay-title="Power Menu" { spawn "power-menu"; }
-    Mod+Period hotkey-overlay-title="Emoji" { spawn "emoji-menu"; }
-    Mod+T hotkey-overlay-title="Timer" { spawn "timer-menu"; }
-    Mod+N hotkey-overlay-title="Last Notification" { spawn-sh "dunstctl history-pop"; }
-    Mod+Ctrl+L hotkey-overlay-title="Lock" { spawn "lock"; }
+    Mod+R hotkey-overlay-title="Open Island Launcher" { spawn-sh "island ipc call launcher toggle"; }
+    Mod+W hotkey-overlay-title="Pick a Wallpaper" { spawn-sh "island ipc call wallpaper toggle"; }
+    Mod+V hotkey-overlay-title="Clipboard History" { spawn-sh "island ipc call clipboard toggle"; }
+    Mod+BackSpace hotkey-overlay-title="Power Menu" { spawn-sh "island ipc call power toggle"; }
+    Mod+Period hotkey-overlay-title="Emoji" { spawn-sh "island ipc call emoji toggle"; }
 
     Mod+B hotkey-overlay-title="Open woomer" { spawn-sh "woomer"; }
 
-    XF86AudioRaiseVolume allow-when-locked=true { spawn-sh "swayosd-client --output-volume raise --max-volume 100"; }
-    XF86AudioLowerVolume allow-when-locked=true { spawn-sh "swayosd-client --output-volume lower"; }
-    XF86AudioMute        allow-when-locked=true { spawn-sh "swayosd-client --output-volume mute-toggle"; }
-    XF86AudioMicMute     allow-when-locked=true { spawn-sh "swayosd-client --input-volume mute-toggle"; }
+    XF86AudioRaiseVolume allow-when-locked=true { spawn-sh "wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 5%+"; }
+    XF86AudioLowerVolume allow-when-locked=true { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"; }
+    XF86AudioMute        allow-when-locked=true { spawn-sh "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"; }
+    XF86AudioMicMute     allow-when-locked=true { spawn-sh "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"; }
 
     XF86AudioPlay        allow-when-locked=true { spawn-sh "playerctl play-pause"; }
     XF86AudioStop        allow-when-locked=true { spawn-sh "playerctl stop"; }
     XF86AudioPrev        allow-when-locked=true { spawn-sh "playerctl previous"; }
     XF86AudioNext        allow-when-locked=true { spawn-sh "playerctl next"; }
 
-    XF86MonBrightnessUp allow-when-locked=true { spawn "brightness" "+10%"; }
-    XF86MonBrightnessDown allow-when-locked=true { spawn "brightness" "10%-"; }
+    XF86MonBrightnessUp allow-when-locked=true { spawn-sh "island ipc call island brightness 10"; }
+    XF86MonBrightnessDown allow-when-locked=true { spawn-sh "island ipc call island brightness -10"; }
 
     Mod+O repeat=false { toggle-overview; }
 

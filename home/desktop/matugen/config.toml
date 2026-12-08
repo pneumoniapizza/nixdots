@@ -3,6 +3,7 @@
 # (wallpaper-picker does exactly that when you pick a wallpaper)
 
 [config]
+source_color_index = 1
 
 # ── desktop ───────────────────────────────────────────────────
 [templates.niri]
@@ -93,3 +94,8 @@ output_path = "~/.config/vesktop/settings/quickCss.css"
 [templates.equibop]
 input_path  = "~/.config/matugen/templates/discord.css"
 output_path = "~/.config/equibop/settings/quickCss.css"
+
+# ── island ───────────────────────────────────────────────────
+[templates.island]
+input_path  = "~/.config/matugen/templates/quickshell-colors.json"
+output_path = "~/.config/quickshell/colors.json"

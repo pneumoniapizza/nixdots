@@ -27,6 +27,7 @@
     ./niri
     ./fuzzel
     ./dunst
+    ./island
     ./waybar
     ./osd
     ./lock

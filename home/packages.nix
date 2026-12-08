@@ -12,7 +12,6 @@
     mpv
     ani-cli
     woomer
-    inputs.vivy.packages.${pkgs.stdenv.hostPlatform.system}.default # github:pneumoniapizza/vivy
 
     # gaming and audio
     godot # why not

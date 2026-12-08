@@ -8,14 +8,12 @@
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-
-    # these two used to bring their own nixpkgs; following keeps one copy to eval/download
     nix-gaming = {
       url = "github:fufexan/nix-gaming";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    vivy = {
-      url = "github:pneumoniapizza/vivy";
+    island = {
+      url = "github:pneumoniapizza/island";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
