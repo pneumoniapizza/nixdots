@@ -12,27 +12,6 @@ command = "wall-backdrop {{ image }}"
 input_path  = "~/.config/matugen/templates/niri.kdl"
 output_path = "~/.config/niri/colors.kdl"
 
-[templates.waybar]
-input_path  = "~/.config/matugen/templates/waybar.css"
-output_path = "~/.config/waybar/colors.css"
-
-[templates.fuzzel]
-input_path  = "~/.config/matugen/templates/fuzzel.ini"
-output_path = "~/.config/fuzzel/colors.ini"
-
-[templates.dunst]
-input_path  = "~/.config/matugen/templates/dunst.conf"
-output_path = "~/.config/dunst/dunstrc.d/colors.conf"
-post_hook   = "dunstctl reload || true"
-
-[templates.swaylock]
-input_path  = "~/.config/matugen/templates/swaylock"
-output_path = "~/.config/swaylock/config"
-
-[templates.swayosd]
-input_path  = "~/.config/matugen/templates/swayosd.css"
-output_path = "~/.config/swayosd/style.css"
-
 [templates.swayimg]
 input_path  = "~/.config/matugen/templates/swayimg.lua"
 output_path = "~/.config/swayimg/init.lua"

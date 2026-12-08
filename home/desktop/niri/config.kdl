@@ -100,6 +100,10 @@ cursor {
     xcursor-size 20
 }
 
+environment {
+    QS_ICON_THEME "Papirus-Dark"
+}
+
 spawn-sh-at-startup "awww-daemon"
 spawn-sh-at-startup "island"
 // spawn-at-startup "dunst"

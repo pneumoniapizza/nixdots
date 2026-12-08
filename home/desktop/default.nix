@@ -7,15 +7,7 @@
     wl-clipboard
     pwvucontrol # pavucontrol but in rust
     xwayland-satellite
-    grim
-    wl-screenrec
     libnotify
-
-    waybar
-    swayosd
-    swaylock
-    swayidle
-    batsignal
 
     opencode # ai agent
   ];
@@ -25,12 +17,7 @@
     ./matugen
 
     ./niri
-    ./fuzzel
-    ./dunst
     ./island
-    ./waybar
-    ./osd
-    ./lock
     ./zathura
     # ./qutebrowser
     ./librewolf
