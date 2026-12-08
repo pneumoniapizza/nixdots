@@ -4,6 +4,8 @@
 
 [config]
 source_color_index = 1
+[config.wallpaper]
+command = "wall-backdrop {{ image }}"
 
 # ── desktop ───────────────────────────────────────────────────
 [templates.niri]
