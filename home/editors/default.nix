@@ -1,6 +1,6 @@
 {
   imports = [
-    # ./helix
+    ./helix
     # ./emacs
     ./neovim
   ];
