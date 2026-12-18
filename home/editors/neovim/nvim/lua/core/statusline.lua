@@ -1,9 +1,3 @@
--- Flat, icon-free statusline (lualine-style, no separators):
---
---   [ MODE ][ branch ] filename [+]            enc :: ff :: ft [ 42% ][ 5:4 ]
---
--- Mode blocks (a/z) use the colorscheme's mode colours, branch/progress (b/y) sit on a
--- tinted segment, filename and file info (c/x) sit on the plain bar.
 local M = {}
 
 local MODES = { "Normal", "Insert", "Visual", "Replace", "Command", "Terminal" }
@@ -27,16 +21,17 @@ local function get(group, attr)
 end
 
 local function setup_hl()
-  local seg = get("Visual", "bg") or get("PmenuSbar", "bg") -- tinted b/y segments
-  vim.api.nvim_set_hl(0, "StlSeg", { fg = get("Normal", "fg"), bg = seg })
-  vim.api.nvim_set_hl(0, "StlWarnBar", { fg = get("StlWarn", "fg"), bg = get("StlBody", "bg"), bold = true })
+  -- transparent bar: bg NONE everywhere
+  local dim = get("Comment", "fg")
+  local body = get("StlBody", "fg") or get("Normal", "fg")
+  vim.api.nvim_set_hl(0, "StatusLine", { bg = "NONE" })
+  vim.api.nvim_set_hl(0, "StatusLineNC", { bg = "NONE" })
+  vim.api.nvim_set_hl(0, "FlatBody", { fg = body, bg = "NONE" })
+  vim.api.nvim_set_hl(0, "FlatDim", { fg = dim, bg = "NONE" })
+  vim.api.nvim_set_hl(0, "FlatWarn", { fg = get("StlWarn", "fg"), bg = "NONE", bold = true })
   for _, m in ipairs(MODES) do
-    -- keep the colorscheme's mode block, just make sure it's bold
-    vim.api.nvim_set_hl(0, "StlMode" .. m, {
-      fg = get("StlMode" .. m, "fg"),
-      bg = get("StlMode" .. m, "bg"),
-      bold = true,
-    })
+    -- the matugen mode block's *background* becomes the text colour
+    vim.api.nvim_set_hl(0, "FlatMode" .. m, { fg = get("StlMode" .. m, "bg"), bg = "NONE", bold = true })
   end
 end
 setup_hl()
@@ -44,15 +39,6 @@ vim.api.nvim_create_autocmd("ColorScheme", { callback = setup_hl })
 
 local function esc(s)
   return (s:gsub("%%", "%%%%"))
-end
-
-local function fileinfo()
-  -- skip empty parts so [No Name] buffers don't end in a dangling "::"
-  local parts = {}
-  for _, v in ipairs({ vim.o.fileencoding, vim.bo.fileformat, vim.bo.filetype }) do
-    if v ~= "" then parts[#parts + 1] = v end
-  end
-  return table.concat(parts, " :: ")
 end
 
 function M.render()
@@ -63,35 +49,29 @@ function M.render()
     out[#out + 1] = s
   end
 
-  -- a: mode
-  add("%#StlMode" .. g .. "# " .. label .. " ")
+  add("%#FlatMode" .. g .. "# " .. label .. " ")
 
-  -- b: branch
+  add("%#FlatDim#")
   local branch = vim.b.gitsigns_head
   if branch and branch ~= "" then
-    add("%#StlSeg# " .. esc(branch) .. " ")
+    add(" " .. esc(branch) .. " ")
   end
 
-  -- c: filename
-  add("%#StlBody# ")
+  add("%#FlatBody# ")
   if vim.bo.buftype == "terminal" then
     add("terminal")
   else
-    add("%f")
-    if vim.bo.modified then add(" %#StlWarnBar#[+]%#StlBody#") end
+    add("%t")
+    if vim.bo.modified then add(" %#FlatWarn#[+]%#FlatBody#") end
     if vim.bo.readonly or not vim.bo.modifiable then add(" [-]") end
   end
 
   add("%=")
 
-  -- x: encoding :: format :: filetype
-  add(esc(fileinfo()) .. " ")
-
-  -- y: progress
-  add("%#StlSeg# %p%% ")
-
-  -- z: location
-  add("%#StlMode" .. g .. "# %l:%c ")
+  add("%#FlatDim#")
+  local ft = vim.bo.filetype
+  if ft ~= "" then add(esc(ft) .. "  ") end
+  add("%l:%c  %p%% ")
 
   return table.concat(out)
 end
