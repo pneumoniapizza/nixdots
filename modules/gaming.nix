@@ -1,4 +1,12 @@
-{pkgs, ...}: {
+{
+  pkgs,
+  inputs,
+  ...
+}: {
+  imports = [inputs.aagl.nixosModules.default];
+
+  programs.anime-game-launcher.enable = true;
+
   programs.steam = {
     enable = true;
 
@@ -13,6 +21,7 @@
     mangohud
     gamescope
     protonplus
+    protontricks
     wineWow64Packages.stable
     winetricks
   ];

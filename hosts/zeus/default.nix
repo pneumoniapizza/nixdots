@@ -15,6 +15,7 @@
     ../../modules/packages.nix
     ../../modules/security.nix
     ../../modules/services.nix
+    ../../modules/trusted-substituters.nix
     ../../modules/users.nix
     ../../modules/virtual.nix
   ];
