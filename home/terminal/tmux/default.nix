@@ -51,30 +51,25 @@
       setw -g pane-base-index 1
       set -g renumber-windows on
 
-      # soft look
+      # look: bare bottom bar on the terminal background, ANSI colours (kitty/matugen)
       set -g status on
-      set -g status-position top
+      set -g status-position bottom
       set -g status-justify left
+      set -g status-style "bg=default"
+      set -g status-left ""
+      set -g status-right " "
       set -g status-left-length 80
       set -g status-right-length 100
       set -g window-status-separator ""
-      set -g pane-border-lines heavy
+
+      # inactive windows: dim name. current window: yellow dot + normal-fg name
+      setw -g window-status-format "#[bg=default,fg=colour8]  #W "
+      setw -g window-status-current-format "#[bg=default,fg=colour3] ● #[bg=default,fg=default]#W "
+
+      set -g pane-border-style "fg=colour0"
+      set -g pane-active-border-style "fg=colour8"
       set -g popup-border-lines rounded
       set -g menu-border-lines rounded
-
-      # same flat, icon-free layout as the nvim statusline (core/statusline.lua):
-      #   [ MODE ] windows ........ host :: command [ time ][ date ]
-      # mode block colors follow nvim: Normal = primary, Insert = tertiary (prefix held), Visual = secondary (copy mode)
-      set -g @m_bg "#{?client_prefix,#{@c_tertiary},#{?pane_in_mode,#{@c_secondary},#{@c_primary}}}"
-      set -g @m_fg "#{?client_prefix,#{@c_on_tertiary},#{?pane_in_mode,#{@c_on_secondary},#{@c_on_primary}}}"
-      set -g @m_label "#{?client_prefix, PREFIX ,#{?pane_in_mode, COPY , #S }}"
-
-      set -g status-left "#[fg=#{E:@m_bg},bg=#{@c_bar}]\ue0b6#[bg=#{E:@m_bg},fg=#{E:@m_fg},bold]#{E:@m_label}#[fg=#{E:@m_bg},bg=#{@c_bar},nobold]\ue0b4 "
-      set -g status-right "#[bg=#{@c_bar},fg=#{@c_dim}]#h :: #{pane_current_command} #[bg=#{@c_seg},fg=#{@c_fg}] %H:%M #[bg=#{E:@m_bg},fg=#{E:@m_fg},bold] %d %b "
-
-      # windows sit flat on the bar, the current one is bold in the mode color
-      set -g window-status-format " #I #W#{?window_zoomed_flag, #[fg=#{@c_outline}]zoom,} "
-      set -g window-status-current-format "#[fg=#{E:@m_bg},bold,nounderscore] #I #W#{?window_zoomed_flag, #[fg=#{@c_outline}]zoom,} "
 
       # keys
       bind '|' split-window -h -c "#{pane_current_path}"
