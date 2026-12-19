@@ -19,9 +19,13 @@ layout {
     center-focused-column "never"
     always-center-single-column
     default-column-width
+    border {
+        on
+        width 3
+    }
     focus-ring {
         on
-        width 2
+        width 5
     }
     shadow {
         on

@@ -1,7 +1,15 @@
 layout {
+    // inner border: lighter slate on the focused window, dark when unfocused
+    border {
+        active-color "{{colors.outline.default.hex}}"
+        inactive-color "{{colors.surface_container_low.default.hex}}"
+        urgent-color "{{colors.error.default.hex}}"
+    }
+
+    // outer border: same colour as the background, on every window (berry's outer ring)
     focus-ring {
-        active-color "{{colors.primary.default.hex}}"
-        inactive-color "{{colors.outline_variant.default.hex}}"
+        active-color "{{colors.surface.default.hex}}"
+        inactive-color "{{colors.surface.default.hex}}"
         urgent-color "{{colors.error.default.hex}}"
     }
 

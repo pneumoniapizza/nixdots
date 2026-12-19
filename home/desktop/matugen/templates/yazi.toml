@@ -18,8 +18,10 @@ preview = { underline = true }
 padding = { open = "\ue0b6", close = "\ue0b4" }
 
 [tabs]
-active = { fg = "{{colors.primary.default.hex}}" }
+active = { fg = "{{colors.primary.default.hex}}", bold = true }
 inactive = { fg = "{{colors.on_surface_variant.default.hex}}" }
+sep_inner = { open = "", close = "" }
+sep_outer = { open = "", close = "" }
 
 [mode]
 normal_main = { fg = "{{colors.primary.default.hex}}", bold = true }
