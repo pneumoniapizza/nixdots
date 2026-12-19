@@ -16,9 +16,9 @@ input {
 
 layout {
     gaps 16
-    center-focused-column "never"
+    center-focused-column "on-overflow"
     always-center-single-column
-    default-column-width
+    default-column-width { proportion 0.75; }
     border {
         on
         width 3
