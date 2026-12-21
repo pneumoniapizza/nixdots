@@ -8,8 +8,6 @@
     [ (modulesPath + "/installer/scan/not-detected.nix")
     ];
 
-  zramSwap.enable = true;
-
   boot.initrd.availableKernelModules = [ "xhci_pci" "nvme" "usbhid" "usb_storage" "sd_mod" ];
   boot.initrd.kernelModules = [ ];
   boot.kernelModules = [ "kvm-intel" ];
@@ -21,7 +19,7 @@
       options = [ "subvol=@" ];
     };
 
-  boot.initrd.luks.devices."cryptroot".device = "/dev/disk/by-uuid/e49e0989-99c6-4a88-bc37-e1fc845ccbda";
+  boot.initrd.luks.devices."cryptroot".device = "/dev/disk/by-uuid/56698866-66e6-4355-a4a2-b0d2d4417434";
 
   fileSystems."/.snapshots" =
     { device = "/dev/mapper/cryptroot";
@@ -30,7 +28,7 @@
     };
 
   fileSystems."/boot" =
-    { device = "/dev/disk/by-uuid/E268-67F3";
+    { device = "/dev/disk/by-uuid/0A02-EDB4";
       fsType = "vfat";
       options = [ "fmask=0077" "dmask=0077" ];
     };
