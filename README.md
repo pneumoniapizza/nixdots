@@ -59,3 +59,9 @@ nix develop         # shell with nixd, alejandra, statix, deadnix
 Fresh install: put `hardware-configuration.nix` for the new machine under
 `hosts/<name>/`, add a `nixosConfigurations.<name>` entry, then
 `sudo nixos-rebuild switch --flake .#<name>`.
+
+## Disko
+
+```sh
+sudo nix --experimental-features "nix-command flakes" run github:nix-community/disko/latest -- --mode destroy,format,mount ./disko.nix
+```
