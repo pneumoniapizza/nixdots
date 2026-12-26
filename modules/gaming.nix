@@ -5,7 +5,7 @@
 }: {
   imports = [inputs.aagl.nixosModules.default];
 
-  programs.anime-game-launcher.enable = true;
+  programs.wavey-launcher.enable = true;
 
   programs.steam = {
     enable = true;
