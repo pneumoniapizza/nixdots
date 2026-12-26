@@ -124,11 +124,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1793880365,
-        "narHash": "sha256-F9xBvzd41J4Lq4OYmDsh0mw3ERF97vd98y0sVJ4hG0Y=",
+        "lastModified": 1798305125,
+        "narHash": "sha256-1ws7V4D+CYz20uV8Gv61VXxhbV+KizV3CbMjUAMWQd4=",
         "owner": "pneumoniapizza",
         "repo": "island",
-        "rev": "18e8c0bda589b0a5a0e695af40802f6529b52b10",
+        "rev": "c7ac0bc98ea3bed5d23c71a22ab3050fc0f98651",
         "type": "github"
       },
       "original": {
