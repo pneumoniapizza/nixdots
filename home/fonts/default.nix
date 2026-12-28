@@ -4,7 +4,7 @@
 
     defaultFonts = {
       monospace = [
-        "Maple Mono NF"
+        "JetBrainsMono Nerd Font"
         "Symbols Nerd Font Mono"
       ];
 
@@ -15,7 +15,7 @@
   };
 
   home.packages = with pkgs; [
-    maple-mono.NF
+    nerd-fonts.jetbrains-mono
     nerd-fonts.symbols-only
     noto-fonts-color-emoji
     material-symbols

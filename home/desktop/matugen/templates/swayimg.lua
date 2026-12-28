@@ -1,5 +1,5 @@
 swayimg.text.size = 16
-swayimg.text.font = "Maple Mono NF"
+swayimg.text.font = "JetBrainsMono Nerd Font"
 swayimg.text.color = 0xff{{colors.on_surface.default.hex_stripped}}
 
 swayimg.viewer.set_window_background(0xff{{colors.surface.default.hex_stripped}})
