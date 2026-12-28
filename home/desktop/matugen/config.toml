@@ -3,7 +3,7 @@
 # (wallpaper-picker does exactly that when you pick a wallpaper)
 
 [config]
-source_color_index = 1
+source_color_index = 0
 [config.wallpaper]
 command = "wall-backdrop {{ image }}"
 
