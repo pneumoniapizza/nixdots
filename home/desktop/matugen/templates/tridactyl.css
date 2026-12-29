@@ -1,0 +1,39 @@
+:root {
+  --tridactyl-font-family: "JetBrainsMono Nerd Font", monospace !important;
+  --tridactyl-font-family-sans: "JetBrainsMono Nerd Font", sans-serif !important;
+  --tridactyl-cmdl-font-family: var(--tridactyl-font-family) !important;
+  --tridactyl-cmplt-font-family: var(--tridactyl-font-family) !important;
+  --tridactyl-hintspan-font-family: var(--tridactyl-font-family) !important;
+  --tridactyl-status-font-family: var(--tridactyl-font-family) !important;
+
+  --tridactyl-bg: {{colors.surface.default.hex}} !important;
+  --tridactyl-fg: {{colors.on_surface.default.hex}} !important;
+  --tridactyl-scrollbar-color: {{colors.outline.default.hex}} !important;
+
+  --tridactyl-cmdl-bg: {{colors.surface_container.default.hex}} !important;
+  --tridactyl-cmdl-fg: {{colors.on_surface.default.hex}} !important;
+  --tridactyl-cmplt-bg: {{colors.surface.default.hex}} !important;
+  --tridactyl-cmplt-fg: {{colors.on_surface.default.hex}} !important;
+  --tridactyl-cmplt-border-top: 1px solid {{colors.primary.default.hex}} !important;
+
+  --tridactyl-header-first-bg: {{colors.surface_container_high.default.hex}} !important;
+  --tridactyl-header-second-bg: {{colors.surface_container_high.default.hex}} !important;
+  --tridactyl-header-third-bg: {{colors.surface_container_high.default.hex}} !important;
+  --tridactyl-url-fg: {{colors.primary.default.hex}} !important;
+  --tridactyl-url-bg: transparent !important;
+  --tridactyl-of-fg: {{colors.on_primary_container.default.hex}} !important;
+  --tridactyl-of-bg: {{colors.primary_container.default.hex}} !important;
+
+  --tridactyl-status-bg: {{colors.surface_container.default.hex}} !important;
+  --tridactyl-status-fg: {{colors.on_surface.default.hex}} !important;
+  --tridactyl-status-border: 1px solid {{colors.primary.default.hex}} !important;
+
+  --tridactyl-hintspan-bg: {{colors.primary.default.hex}} !important;
+  --tridactyl-hintspan-fg: {{colors.on_primary.default.hex}} !important;
+  --tridactyl-hintspan-active-bg: {{colors.tertiary.default.hex}} !important;
+  --tridactyl-hintspan-active-fg: {{colors.on_tertiary.default.hex}} !important;
+  --tridactyl-hint-bg: {{colors.primary.default.hex}}30 !important;
+  --tridactyl-hint-outline: 1px solid {{colors.primary.default.hex}} !important;
+  --tridactyl-hint-active-bg: {{colors.tertiary.default.hex}}40 !important;
+  --tridactyl-hint-active-outline: 1px solid {{colors.tertiary.default.hex}} !important;
+}

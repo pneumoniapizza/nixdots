@@ -1,8 +1,11 @@
-{...}: let
+{pkgs, ...}: let
   amo = name: "https://addons.mozilla.org/firefox/downloads/latest/${name}/latest.xpi";
 in {
   programs.librewolf = {
     enable = true;
+
+    # lets Tridactyl read tridactylrc and the matugen theme from disk
+    nativeMessagingHosts = [pkgs.tridactyl-native];
 
     # extensions installed declaratively via enterprise policy (no NUR needed)
     policies.ExtensionSettings = {
@@ -82,4 +85,11 @@ in {
       };
     };
   };
+
+  # themes/matugen.css is written by matugen
+  xdg.configFile."tridactyl/tridactylrc".text = ''
+    colourscheme matugen
+    " re-read the theme on tab switch, so wallpaper changes apply without a restart
+    autocmd TabEnter .* colourscheme matugen
+  '';
 }

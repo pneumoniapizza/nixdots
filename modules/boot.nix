@@ -15,4 +15,6 @@
     zfs = lib.mkForce false;
     ntfs = true;
   };
+
+  zramSwap.enable = true;
 }
