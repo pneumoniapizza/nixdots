@@ -79,14 +79,14 @@ function M.apply()
 
   local fg = c.on_surface
   local bg = vim.g.transparent and "NONE" or c.surface
-  local float = c.surface_container_low
+  local float = vim.g.transparent and "NONE" or c.surface_container_low
   local sel = mix(c.surface, c.primary, 0.22)
   local warn = c.orange
 
   -- syntax roles
   local p = {
     kw = c.red,
-    fn = c.green,
+    fn = c.blue,
     ty = c.yellow,
     str = c.green,
     num = c.purple,
@@ -226,14 +226,29 @@ function M.apply()
     GitSignsChange = { fg = c.primary },
     GitSignsDelete = { fg = c.error },
 
+    -- which-key / pickers
+    WhichKey = { fg = c.tertiary, bold = true },
+    WhichKeyGroup = { fg = c.primary },
+    WhichKeyDesc = { fg = fg },
+    WhichKeySeparator = { fg = c.outline },
+
+    -- bufferline (mini.tabline): flat, the current buffer is bold and accented
+    MiniTablineCurrent = { fg = c.primary, bg = bg, bold = true, underline = true, sp = c.primary },
+    MiniTablineVisible = { fg = fg, bg = bg },
+    MiniTablineHidden = { fg = c.outline, bg = bg },
+    MiniTablineModifiedCurrent = { fg = c.tertiary, bg = bg, bold = true, underline = true, sp = c.primary },
+    MiniTablineModifiedVisible = { fg = c.tertiary, bg = bg },
+    MiniTablineModifiedHidden = { fg = mix(c.tertiary, c.surface, 0.35), bg = bg },
+    MiniTablineFill = { bg = bg },
+
     -- snacks
     SnacksDashboardHeader = { fg = c.primary },
     SnacksDashboardKey = { fg = c.tertiary },
     SnacksDashboardIcon = { fg = c.primary },
     SnacksDashboardDesc = { fg = fg },
     SnacksDashboardFooter = { fg = c.outline, italic = true },
-    SnacksIndent = { fg = c.surface_container_high },
-    SnacksIndentScope = { fg = c.primary },
+    SnacksIndent = { fg = c.surface_container },
+    SnacksIndentScope = { fg = c.outline },
     SnacksPickerMatch = { fg = c.primary, bold = true },
     SnacksPickerDir = { fg = c.outline },
 

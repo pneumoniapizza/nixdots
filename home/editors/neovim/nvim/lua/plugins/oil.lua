@@ -9,11 +9,11 @@ u.add({ u.gh("stevearc/oil.nvim") })
 
 require("oil").setup({
   default_file_explorer = true,
-  columns = { "icon" },
+  columns = {},
   skip_confirm_for_simple_edits = true,
   delete_to_trash = true,
   view_options = { show_hidden = true },
-  float = { border = "none" },
+  float = { border = "rounded" },
   keymaps = {
     ["<C-h>"] = false, -- keep window navigation
     ["<C-l>"] = false,

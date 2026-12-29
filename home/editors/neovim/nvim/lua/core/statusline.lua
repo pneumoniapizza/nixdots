@@ -49,24 +49,32 @@ function M.render()
     out[#out + 1] = s
   end
 
-  add("%#FlatMode" .. g .. "# " .. label .. " ")
+  add("%#FlatMode" .. g .. "# " .. label:lower() .. "  ")
 
   add("%#FlatDim#")
   local branch = vim.b.gitsigns_head
   if branch and branch ~= "" then
-    add(" " .. esc(branch) .. " ")
+    add(esc(branch) .. "  ")
   end
 
-  add("%#FlatBody# ")
+  add("%#FlatBody#")
   if vim.bo.buftype == "terminal" then
     add("terminal")
   else
     add("%t")
-    if vim.bo.modified then add(" %#FlatWarn#[+]%#FlatBody#") end
+    if vim.bo.modified then add(" %#FlatWarn#•%#FlatBody#") end
     if vim.bo.readonly or not vim.bo.modifiable then add(" [-]") end
   end
 
   add("%=")
+
+  local reg = vim.fn.reg_recording()
+  if reg ~= "" then add("%#FlatWarn#rec @" .. reg .. "  ") end
+
+  for _, d in ipairs({ { "ERROR", "DiagnosticError" }, { "WARN", "DiagnosticWarn" } }) do
+    local n = #vim.diagnostic.get(0, { severity = vim.diagnostic.severity[d[1]] })
+    if n > 0 then add("%#" .. d[2] .. "#● " .. n .. "  ") end
+  end
 
   add("%#FlatDim#")
   local ft = vim.bo.filetype

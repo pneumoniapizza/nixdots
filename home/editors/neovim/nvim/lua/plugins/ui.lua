@@ -1,14 +1,13 @@
--- icons, picker, explorer, dashboard, notifications, which-key, terminal
+-- picker, explorer, dashboard, notifications, which-key, terminal
 local u = require("core.util")
 
 u.add({
-  u.gh("echasnovski/mini.nvim"), -- icons here, pairs/surround/ai in editor.lua
+  u.gh("echasnovski/mini.nvim"), -- pairs/surround/ai in editor.lua
   u.gh("folke/snacks.nvim"),
   u.gh("folke/which-key.nvim"),
 })
 
-require("mini.icons").setup()
-require("mini.icons").mock_nvim_web_devicons()
+-- No Nerd Font needed: every plugin icon below is turned off or plain Unicode.
 
 -- dashboard ---------------------------------------------------------------
 -- No logo: a greeting + date, your keys, recent files, projects. Colours come
@@ -18,9 +17,8 @@ local function fg_of(group)
 end
 
 local function set_hl()
-  vim.api.nvim_set_hl(0, "DashGreeting", { fg = fg_of("Statement"), bold = true })
-  vim.api.nvim_set_hl(0, "DashDate", { fg = fg_of("Function"), italic = true })
-  vim.api.nvim_set_hl(0, "DashRule", { fg = fg_of("Comment") })
+  vim.api.nvim_set_hl(0, "DashGreeting", { fg = fg_of("Title"), bold = true })
+  vim.api.nvim_set_hl(0, "DashDim", { fg = fg_of("Comment") })
 end
 set_hl()
 vim.api.nvim_create_autocmd("ColorScheme", { callback = set_hl })
@@ -44,21 +42,19 @@ end
 
 local function sections()
   return {
-    { align = "center", padding = 1, text = { { "", hl = "DashRule" } } },
     function()
       return {
         { align = "center", text = { { greeting(), hl = "DashGreeting" } } },
-        { align = "center", padding = 1, text = { { os.date("%A, %d %B"), hl = "DashDate" } } },
-        { align = "center", padding = 1, text = { { "──────────────────────────", hl = "DashRule" } } },
+        { align = "center", padding = 2, text = { { os.date("%A, %d %B"):lower(), hl = "DashDim" } } },
       }
     end,
-    { section = "keys", gap = 1, padding = 2 },
-    { title = "recent files", section = "recent_files", limit = 5, indent = 2, padding = 1 },
-    { title = "projects", section = "projects", limit = 4, indent = 2, padding = 1 },
+    { section = "keys", padding = 2 },
+    { title = "recent", section = "recent_files", limit = 5, indent = 2, padding = 1 },
+    { title = "projects", section = "projects", limit = 4, indent = 2, padding = 2 },
     function()
       local v = vim.version()
-      local info = ("v%d.%d.%d  ·  %d plugins"):format(v.major, v.minor, v.patch, plugin_count())
-      return { { align = "center", text = { { info, hl = "DashRule" } } } }
+      local info = ("nvim %d.%d.%d  ·  %d plugins"):format(v.major, v.minor, v.patch, plugin_count())
+      return { { align = "center", text = { { info, hl = "DashDim" } } } }
     end,
   }
 end
@@ -66,8 +62,15 @@ end
 require("snacks").setup({
   bigfile = { enabled = true },
   quickfile = { enabled = true },
-  input = { enabled = true },
-  notifier = { enabled = true, style = "compact", timeout = 3000 },
+  input = { enabled = true, icon = "›" },
+  notifier = {
+    enabled = true,
+    style = "compact",
+    timeout = 3000,
+    icons = { error = "●", warn = "●", info = "●", debug = "●", trace = "●" },
+  },
+  toggle = { icon = { enabled = "on ", disabled = "off " } },
+  lazygit = { config = { gui = { nerdFontsVersion = "" } } },
   indent = {
     enabled = true,
     animate = { enabled = false },
@@ -80,6 +83,27 @@ require("snacks").setup({
   picker = {
     enabled = true,
     ui_select = true,
+    prompt = "› ",
+    icons = {
+      files = { enabled = false },
+      keymaps = { nowait = "! " },
+      undo = { saved = "• " },
+      ui = { live = "live " },
+      git = { commit = "• ", added = "+", deleted = "-", ignored = "i", renamed = "»", unmerged = "!" },
+      diagnostics = { Error = "● ", Warn = "● ", Hint = "● ", Info = "● " },
+      lsp = { unavailable = "×", enabled = "● ", disabled = "○ ", attached = "● " },
+      -- symbol pickers already print the name, so no kind glyphs
+      kinds = (function()
+        local kinds = {}
+        for _, k in ipairs(vim.lsp.protocol.SymbolKind) do
+          kinds[k] = ""
+        end
+        for _, k in ipairs({ "Control", "Collapsed", "Copilot", "Snippet", "Unknown", "Value", "Text" }) do
+          kinds[k] = ""
+        end
+        return kinds
+      end)(),
+    },
     sources = {
       projects = {
         dev = { "~/projects", "~/dev", "~/dotfiles" },
@@ -91,7 +115,12 @@ require("snacks").setup({
   },
   dashboard = {
     enabled = true,
-    width = 56,
+    width = 48,
+    formats = {
+      icon = function()
+        return { "", width = 0 }
+      end,
+    },
     preset = {
       keys = {
         { key = "f", desc = "find file", action = ":lua Snacks.dashboard.pick('files')" },
@@ -109,7 +138,18 @@ require("snacks").setup({
 
 -- which-key (leader groups mirror the old emacs layout)
 local wk = require("which-key")
-wk.setup({ preset = "helix", delay = 300, icons = { mappings = false }, win = { border = "rounded" } })
+wk.setup({ preset = "helix", delay = 300, icons = {
+  mappings = false,
+  separator = "›",
+  keys = {
+    Up = "up ", Down = "down ", Left = "left ", Right = "right ",
+    C = "C-", M = "M-", D = "D-", S = "S-",
+    CR = "enter ", Esc = "esc ", NL = "enter ", BS = "bksp ", Space = "space ", Tab = "tab ",
+    ScrollWheelDown = "wheel-down ", ScrollWheelUp = "wheel-up ",
+    F1 = "F1", F2 = "F2", F3 = "F3", F4 = "F4", F5 = "F5", F6 = "F6",
+    F7 = "F7", F8 = "F8", F9 = "F9", F10 = "F10", F11 = "F11", F12 = "F12",
+  },
+}, win = { border = "rounded" } })
 wk.add({
   { "<leader>b", group = "buffer" },
   { "<leader>w", group = "window" },
@@ -173,3 +213,24 @@ Snacks.toggle({
     vim.cmd.colorscheme("matugen")
   end,
 }):map("<leader>ot")
+
+-- bufferline (mini.tabline) ------------------------------------------------
+-- S-h / S-l to move, SPC b d to close. Only shown with two or more buffers.
+require("mini.tabline").setup({
+  show_icons = false,
+  set_vim_settings = false,
+  format = function(buf, label)
+    local dot = vim.bo[buf].modified and " •" or ""
+    return "  " .. label .. dot .. "  "
+  end,
+})
+
+local function toggle_tabline()
+  vim.schedule(function()
+    local n = #vim.fn.getbufinfo({ buflisted = 1 })
+    vim.o.showtabline = n > 1 and 2 or 0
+  end)
+end
+vim.api.nvim_create_autocmd({ "VimEnter", "BufAdd", "BufDelete", "BufWipeout", "BufEnter" }, {
+  callback = toggle_tabline,
+})
